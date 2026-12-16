@@ -1,0 +1,15 @@
+.flash { padding:1rem; margin-block:1rem; background:var(--sage-soft); color:var(--forest-deep); border-radius:var(--radius); }
+.flash--error { background:#ffebeb; color:#882727; }
+.store-page .toast { display:flex; width:auto; }
+.store-page main { font-family:var(--font-body); }
+.store-page .site-header .container,.store-page .site-footer .container { max-width:var(--max); padding:0; }
+.store-page .site-header .nav-link { padding-inline:0; }
+.store-page .btn-line { background:transparent; border-color:var(--forest); color:var(--forest); }
+.store-page .btn-line:hover { background:var(--forest); color:white; }
+.store-page .form-control,.store-page .form-select { border:1px solid var(--line); padding:.8rem; }
+.store-page .form-check-input { appearance:none; border:1px solid var(--muted); }
+.store-page .form-check-input:checked { background-color:var(--forest); }
+.store-page .offcanvas,.store-page .modal { font-family:var(--font-body); }
+.option input:disabled + span { opacity:.45; text-decoration:line-through; }
+.product-card[hidden] { display:none; }
+.summary [aria-disabled=true] { cursor:default; pointer-events:none; }

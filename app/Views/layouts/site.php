@@ -25,39 +25,53 @@ $ogImage  = $seo['og_image'] ?: media_url(setting('logo'), 'original');
     <meta name="twitter:title" content="<?= esc($seo['title'], 'attr') ?>">
     <meta name="twitter:description" content="<?= esc($seo['description'], 'attr') ?>">
     <meta name="twitter:image" content="<?= esc($ogImage, 'attr') ?>">
-    <meta name="theme-color" content="#1f3a2b">
+    <meta name="theme-color" content="#111c4e">
     <link rel="icon" href="<?= media_url(setting('favicon'), 'sm') ?>">
     <link rel="apple-touch-icon" href="<?= media_url(setting('favicon'), 'original') ?>">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+    <?php
+    $isHome = $designPage === 'index';
+    $navPage = match (true) {
+        $detail !== null, $designPage === 'product-category' => 'shop',
+        str_starts_with($designPage ?? '', 'recipe-') => 'recipes',
+        default => $designPage,
+    };
+    if (!$designPage): ?>
     <link href="<?= base_url('assets/vendor/bootstrap/bootstrap.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/vendor/bootstrap-icons/bootstrap-icons.min.css') ?>" rel="stylesheet">
     <link href="<?= asset_url('css/site.css') ?>" rel="stylesheet">
     <link href="<?= asset_url('css/site-v2.css') ?>" rel="stylesheet">
+    <link href="<?= asset_url('css/pack-theme.css') ?>" rel="stylesheet">
+    <?php endif ?>
+    <?php require __DIR__ . '/../design/styles.php' ?>
+    <link rel="stylesheet" href="<?= asset_url('design/css/store.css') ?>">
     <?= csrf_meta() ?>
     <?php foreach ($seo['jsonld'] as $block): ?>
     <script type="application/ld+json"><?= json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
     <?php endforeach ?>
 </head>
-<body data-base="<?= rtrim(site_url(), '/') ?>" data-csrf-name="<?= csrf_token() ?>">
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="scroll-progress" aria-hidden="true"></div>
-
-<?= $this->include('partials/header') ?>
-
+<body class="<?= $isHome ? 'home' : ($designPage ? '' : 'store-page') ?>" data-base="<?= rtrim(site_url(), '/') ?>" data-csrf-name="<?= csrf_token() ?>">
+<?php require __DIR__ . '/../design/header.php' ?>
 <main id="main">
-    <?php if (session('success') || session('error') || session('info')): ?>
-        <div class="shell pt-4">
-            <?= $this->include('partials/flash') ?>
-        </div>
+    <?php if (session('success') || session('error') || session('info') || ($designPage && session('errors'))): ?>
+        <div class="container"><?= $this->include('partials/flash') ?></div>
     <?php endif ?>
-    <?= $this->renderSection('content') ?>
+    <?php if ($designPage): ?>
+        <?= $this->include('design/' . $designPage) ?>
+    <?php else: ?>
+        <?= $this->renderSection('content') ?>
+    <?php endif ?>
 </main>
-
-<?= $this->include('partials/footer') ?>
-
+<?php require __DIR__ . '/../design/footer.php' ?>
+<script type="application/json" id="store-data"><?= json_encode([
+    'products' => array_values($catalogue),
+    'shipping' => (float) setting('free_shipping_threshold', '500'),
+    'count' => $cartCount,
+    'wishlist' => array_map('intval', array_values($wishlistIds)),
+    'csrf' => csrf_hash(),
+], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+<?php require __DIR__ . '/../design/scripts.php' ?>
+<?php if (!$designPage): ?>
 <!-- Cart drawer -->
 <div class="offcanvas offcanvas-end cart-drawer" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerTitle">
     <div class="offcanvas-header">
@@ -85,5 +99,6 @@ $ogImage  = $seo['og_image'] ?: media_url(setting('logo'), 'original');
 <script src="<?= base_url('assets/vendor/bootstrap/bootstrap.bundle.min.js') ?>" defer></script>
 <script src="<?= asset_url('js/site.js') ?>" defer></script>
 <?= $this->renderSection('scripts') ?>
+<?php endif ?>
 </body>
 </html>

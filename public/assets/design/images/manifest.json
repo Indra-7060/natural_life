@@ -1,0 +1,308 @@
+{
+  "images": [
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/07/about_img.png",
+      "path": "assets/images/banners/about-story.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2026/06/product-group.png",
+      "path": "assets/images/banners/product-group.png"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1714842981153-ffeaf74e7a1a?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/bowl-of-flour.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1731082300550-8093311708ef?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/flour-on-table.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1613548058193-1cd24c1bebcf?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/honey-dipper.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/indian-meal-platter.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1742281257687-092746ad6021?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/indian-thali.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/indian-thalis.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1778448806852-db6a837fa98f?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/jalebi.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1761483281417-778013dc0177?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/pouring-chai.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1576846806147-8065a16f89b0?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/roti.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/food/wheat-field.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/lifestyle/grinding-spices.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1768729340146-263a6a349b73?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/lifestyle/rustic-kitchen.jpg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/07/Ajay-K-George.png",
+      "path": "assets/images/lifestyle/team-ajay-k-george.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/07/Dr-C-K-Nandgopalan.png",
+      "path": "assets/images/lifestyle/team-dr-c-k-nandgopalan.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/07/Malik-A-Mulla.png",
+      "path": "assets/images/lifestyle/team-malik-a-mulla.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/07/Sureddy-Venkat-Reddy.png",
+      "path": "assets/images/lifestyle/team-sureddy-v-reddy.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/07/Vikas-D-Dangat.png",
+      "path": "assets/images/lifestyle/team-vikas-d-dangat.png"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1643474003664-42ad6632c039?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/lifestyle/woman-cooking.jpg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/cropped-sugarlife-logo-1-270x270.jpg",
+      "path": "assets/images/logo/sugarlif-icon.jpg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/sugarlife-logo-white-1.svg",
+      "path": "assets/images/logo/sugarlif-logo-white.svg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/sugarlife-logo-1.svg",
+      "path": "assets/images/logo/sugarlif-logo.svg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/05/Gulab-Jamun-Front.jpg",
+      "path": "assets/images/products/gulab-jamun-2.jpg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/05/Gulab-Jamun-Right.jpg",
+      "path": "assets/images/products/gulab-jamun-3.jpg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/05/Gulab-Jamun-Left.jpg",
+      "path": "assets/images/products/gulab-jamun-4.jpg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/05/Gulab-Jamun.png",
+      "path": "assets/images/products/gulab-jamun.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Frame-1000004798.png",
+      "path": "assets/images/products/honey-2.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Img-5-1.png",
+      "path": "assets/images/products/honey-3.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Product-Image-3.png",
+      "path": "assets/images/products/honey-4.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Img-4.png",
+      "path": "assets/images/products/honey-5.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Honey.png",
+      "path": "assets/images/products/honey.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Whole-Wheat-Flour-Pack-Of-3.jpeg",
+      "path": "assets/images/products/low-gi-atta-2.jpeg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Wheat-Flour-Pack-Back.jpeg",
+      "path": "assets/images/products/low-gi-atta-3.jpeg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Atta.png",
+      "path": "assets/images/products/low-gi-atta.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/01/Jaggery2-1.jpg",
+      "path": "assets/images/products/low-gi-jaggery-2.jpg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/02/Jaggery1-1-3.png",
+      "path": "assets/images/products/low-gi-jaggery-3.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/02/Jaggery.png",
+      "path": "assets/images/products/low-gi-jaggery.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Sugar-1-01.jpg",
+      "path": "assets/images/products/low-gi-sugar-2.jpg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/41YaDEOQx5L.jpg",
+      "path": "assets/images/products/low-gi-sugar-3.jpg"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2026/06/Screenshot-2026-06-15-123200-300x300.png",
+      "path": "assets/images/products/low-gi-sugar-sachets.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2023/07/Sugar.png",
+      "path": "assets/images/products/low-gi-sugar.png"
+    },
+    {
+      "url": "https://natural-life.in/wp-content/uploads/2024/05/Rasgollas-300x300.png",
+      "path": "assets/images/products/rasgollas.png"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1619581073186-5b4ae1b0caad?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/recipes/clay-cups.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1780907084884-ded9fddbb474?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/recipes/flatbread-on-griddle.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1788238025855-55581a2ed354?auto=format&fit=crop&w=1400&q=75",
+      "path": "assets/images/recipes/jaggery-pieces.jpg"
+    }
+  ],
+  "vendor": [
+    {
+      "url": "https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css",
+      "path": "assets/vendor/swiper-bundle.min.css"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js",
+      "path": "assets/vendor/gsap.min.js"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js",
+      "path": "assets/vendor/ScrollTrigger.min.js"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js",
+      "path": "assets/vendor/lenis.min.js"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js",
+      "path": "assets/vendor/swiper-bundle.min.js"
+    }
+  ],
+  "credits": [
+    {
+      "file": "assets/images/food/indian-thalis.jpg",
+      "description": "Indian thalis with rice and a variety of dishes",
+      "photographer": "Zoshua Colah",
+      "source": "https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6"
+    },
+    {
+      "file": "assets/images/food/indian-thali.jpg",
+      "description": "Indian thali served with side dishes",
+      "photographer": "Zoshua Colah",
+      "source": "https://images.unsplash.com/photo-1742281257687-092746ad6021"
+    },
+    {
+      "file": "assets/images/food/indian-meal-platter.jpg",
+      "description": "Indian meal served on a platter",
+      "photographer": "Zoshua Colah",
+      "source": "https://images.unsplash.com/photo-1742281258189-3b933879867a"
+    },
+    {
+      "file": "assets/images/lifestyle/woman-cooking.jpg",
+      "description": "A woman in a yellow and white sari making food",
+      "photographer": "Shruti Singh",
+      "source": "https://images.unsplash.com/photo-1643474003664-42ad6632c039"
+    },
+    {
+      "file": "assets/images/lifestyle/rustic-kitchen.jpg",
+      "description": "An elderly woman preparing food in a rustic kitchen",
+      "photographer": "iKshana Productions",
+      "source": "https://images.unsplash.com/photo-1768729340146-263a6a349b73"
+    },
+    {
+      "file": "assets/images/lifestyle/grinding-spices.jpg",
+      "description": "Hands grinding spices in a mortar and pestle",
+      "photographer": "iKshana Productions",
+      "source": "https://images.unsplash.com/photo-1768729340731-85e386e62529"
+    },
+    {
+      "file": "assets/images/food/bowl-of-flour.jpg",
+      "description": "A bowl of flour on a table",
+      "photographer": "Roman Matveev",
+      "source": "https://images.unsplash.com/photo-1714842981153-ffeaf74e7a1a"
+    },
+    {
+      "file": "assets/images/food/flour-on-table.jpg",
+      "description": "A pile of flour on a wooden table",
+      "photographer": "Immo Wegmann",
+      "source": "https://images.unsplash.com/photo-1731082300550-8093311708ef"
+    },
+    {
+      "file": "assets/images/food/wheat-field.jpg",
+      "description": "Close-up of a field of wheat",
+      "photographer": "Botond Czapp",
+      "source": "https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac"
+    },
+    {
+      "file": "assets/images/food/roti.jpg",
+      "description": "Freshly cooked roti",
+      "photographer": "Viraj Sawant",
+      "source": "https://images.unsplash.com/photo-1576846806147-8065a16f89b0"
+    },
+    {
+      "file": "assets/images/recipes/flatbread-on-griddle.jpg",
+      "description": "Fresh flatbread cooking on a dark griddle",
+      "photographer": "AJOY DAS",
+      "source": "https://images.unsplash.com/photo-1780907084884-ded9fddbb474"
+    },
+    {
+      "file": "assets/images/food/pouring-chai.jpg",
+      "description": "Tea being poured into small clay cups",
+      "photographer": "AJOY DAS",
+      "source": "https://images.unsplash.com/photo-1761483281417-778013dc0177"
+    },
+    {
+      "file": "assets/images/recipes/clay-cups.jpg",
+      "description": "Clay tea cups on a wooden table",
+      "photographer": "Harsh Pandey",
+      "source": "https://images.unsplash.com/photo-1619581073186-5b4ae1b0caad"
+    },
+    {
+      "file": "assets/images/food/jalebi.jpg",
+      "description": "Golden jalebi and other fried sweets on a plate",
+      "photographer": "Shoeib Abolhassani",
+      "source": "https://images.unsplash.com/photo-1778448806852-db6a837fa98f"
+    },
+    {
+      "file": "assets/images/food/honey-dipper.jpg",
+      "description": "Honey dripping from a wooden dipper into a glass jar",
+      "photographer": "Benyamin Bohlouli",
+      "source": "https://images.unsplash.com/photo-1613548058193-1cd24c1bebcf"
+    },
+    {
+      "file": "assets/images/recipes/jaggery-pieces.jpg",
+      "description": "Pieces of jaggery on a small metal plate",
+      "photographer": "Ashwini Chaudhary (Monty)",
+      "source": "https://images.unsplash.com/photo-1788238025855-55581a2ed354"
+    }
+  ]
+}

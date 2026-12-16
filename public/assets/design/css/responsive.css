@@ -1,0 +1,113 @@
+/* SUGARLIF — responsive rules (desktop-first; laptop → tablet → mobile) */
+
+@media (max-width: 1180px) {
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-top { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .footer-top > :last-child { grid-column: 1 / -1; max-width: 520px; }
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
+  .science-steps { grid-template-columns: repeat(2, 1fr); }
+  .mega__inner { grid-template-columns: 1fr 1fr; }
+  .mega__feature { grid-column: 1 / -1; }
+}
+
+@media (max-width: 1024px) {
+  :root { --header-h: 68px; }
+  .primary-nav { display: none; }
+  .menu-toggle { display: inline-grid; align-content: center; justify-items: center; }
+  .header-inner { grid-template-columns: 1fr auto; }
+  .header-actions .hide-tablet { display: none; }
+  .mega { display: none; }
+  .hero__grid { grid-template-columns: 1fr; min-height: 0; }
+  .hero__visual { max-width: 560px; margin-inline: auto; width: 100%; }
+  .hero__pack { left: -3%; }
+  .split, .split--wide-left, .page-hero--split .container, .pdp, .recipe-layout, .cart-layout, .newsletter, .cta-band { grid-template-columns: 1fr; }
+  .section-head { grid-template-columns: 1fr; align-items: start; }
+  .section-head__aside { justify-self: start; }
+  .gallery, .filters, .faq-nav, .summary, .recipe-ingredients { position: static; }
+  .shop-layout, .faq-layout { grid-template-columns: 1fr; }
+  .filters { grid-template-columns: 1fr; gap: 1rem; }
+  .filters__list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filters__list button { width: auto; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 0.4rem 1rem; gap: 0.5rem; }
+  .filters__list button:hover, .filters__list button[aria-pressed="true"] { padding-left: 1rem; background: var(--forest); color: var(--paper); }
+  .filters__list button[aria-pressed="true"] small { color: inherit; }
+  .faq-nav { display: flex; flex-wrap: wrap; }
+  .faq-nav a { border: 1px solid var(--line); }
+  .moment:nth-child(n) { grid-column: span 6; min-height: 360px; }
+  .moment:nth-child(1) { grid-column: span 12; }
+  .reasons { grid-template-columns: repeat(2, 1fr); }
+  .story-card, .story-card--half { grid-column: span 6; }
+  .story-card--feature { grid-column: span 12; }
+  .cat-tiles { grid-template-columns: repeat(2, 1fr); }
+  .intro__media .media:nth-child(2) { margin-bottom: -2rem; }
+}
+
+@media (max-width: 720px) {
+  .product-grid, .product-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .product-card__body { padding: 0.95rem; }
+  .product-card__name { font-size: 1.12rem; }
+  .product-card__desc { display: none; }
+  .product-card__actions { flex-direction: column; }
+  .product-card__media { padding: 1rem; }
+  .wish-btn { right: 0.4rem; top: 0.4rem; }
+  .product-card__flags { left: 0.6rem; top: 0.6rem; }
+  .grid--2, .grid--3, .grid--4, .compare, .form-grid, .benefit-list { grid-template-columns: 1fr; }
+  .pillars, .stat-row { grid-template-columns: 1fr; gap: 1.1rem; }
+  .moment:nth-child(n) { grid-column: span 12; min-height: 320px; }
+  .reasons { grid-template-columns: 1fr; }
+  .story-card:nth-child(n) { grid-column: span 12; }
+  .story-card .media, .story-card--feature .media { aspect-ratio: 4 / 3; }
+  .science-steps { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .hero__badge { width: 104px; height: 104px; font-size: 0.9rem; right: 0; }
+  .hero__pack { width: 40%; left: 0; padding: 0.7rem; }
+  .hero__meta { gap: 1.1rem 1.5rem; }
+  .gallery { grid-template-columns: 1fr; }
+  .gallery__thumbs { grid-auto-flow: column; grid-auto-columns: 68px; order: 2; overflow-x: auto; padding-bottom: 0.3rem; }
+  .assurances { grid-template-columns: 1fr; }
+  .recipe-meta { grid-template-columns: 1fr 1fr; }
+  .cart-item { grid-template-columns: 84px 1fr; }
+  .cart-item__img { width: 84px; height: 84px; }
+  .cart-item__total { grid-column: 2; }
+  .gi-bar { height: 54px; }
+  .gi-bar span { font-size: 0.72rem; padding-inline: 0.7rem; }
+  .field-inline { flex-direction: column; border-radius: 22px; padding: 0.5rem; }
+  .field-inline .btn { width: 100%; }
+  .announce { font-size: 0.72rem; }
+  .accordion__btn { font-size: 1.15rem; }
+  .method-steps li { grid-template-columns: 44px 1fr; }
+  .method-steps li::before { width: 44px; height: 44px; font-size: 1.1rem; }
+  .buy-row .btn { min-width: 0; flex-basis: 100%; }
+  .cat-tiles { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .cat-tile { padding: 1rem; }
+  .intro__media { grid-template-columns: 1fr 0.6fr; }
+  .tabs__list { flex-wrap: nowrap; overflow-x: auto; }
+  .tabs__tab { white-space: nowrap; }
+}
+
+@media (max-width: 400px) {
+  .brand img { height: 34px; }
+  .icon-btn { width: 42px; height: 42px; }
+  .header-inner { gap: 0.5rem; }
+}
+
+@media (hover: none) {
+  .product-card:hover { transform: none; box-shadow: none; border-color: var(--line); }
+  .moment:hover img, .story-card:hover .media img { transform: none; }
+}
+
+@media print {
+  .announce, .site-header, .site-footer, .newsletter, .toast, .mobile-menu, .search-panel, .page-loader { display: none !important; }
+  body { background: #fff; }
+}
+
+@media (max-width: 1024px) {
+  .hscroll__track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+  .hscroll__track .story-card { scroll-snap-align: start; }
+}
+
+@media (max-width: 720px) {
+  .buy-row .btn { order: 3; }
+}

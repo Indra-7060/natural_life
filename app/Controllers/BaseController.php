@@ -89,7 +89,37 @@ abstract class BaseController extends Controller
         $data['wishlistIds']   = $this->wishlist->ids();
         $data['wishlistCount'] = count($data['wishlistIds']);
 
-        return view($view, $data);
+        $catalogue = \App\Libraries\Storefront::catalogue();
+        $detail = null;
+        if ($view === 'shop/product') {
+            foreach ($catalogue as $entry) {
+                if ($entry['slug'] === $data['product']['slug']) {
+                    $detail = $entry;
+                    break;
+                }
+            }
+        }
+
+        if ($view === 'shop/index') {
+            $filters = $data['filters'];
+            $filters['category'] = '';
+            $data['matchingIds'] = array_map('intval', array_column(model('ProductModel')->catalogue($filters)->findAll(), 'id'));
+        }
+        $data['catalogue'] = $catalogue;
+        $data['detail'] = $detail;
+        $data['designPage'] = match ($view) {
+            'home/index' => 'index',
+            'shop/index' => $data['category'] ? 'product-category' : 'shop',
+            'shop/product' => $detail['template'] ?? null,
+            'cart/index' => 'cart',
+            'pages/about' => 'about',
+            'pages/glycemic-index' => 'low-gi-science',
+            'pages/contact' => 'contact',
+            'pages/faq' => 'faq',
+            default => str_starts_with($view, 'design/') ? substr($view, 7) : null,
+        };
+
+        return view($data['designPage'] ? 'layouts/site' : $view, $data);
     }
 
     protected function isAjax(): bool

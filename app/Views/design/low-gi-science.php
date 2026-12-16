@@ -1,0 +1,117 @@
+
+    <section class="page-hero" data-hero>
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Low GI Science</li></ol></nav>
+        <p class="eyebrow" data-reveal>Low GI Science</p>
+        <h1 data-split style="margin-top:1rem">Science behind <em>better everyday food.</em></h1>
+        <p class="lead" data-reveal>What the glycemic index measures, why families pay attention to it, and how Sugarlif applies it to the staples in an Indian kitchen.</p>
+
+      </div>
+    </section>
+    <section class="section" id="what-is-gi" aria-labelledby="gi-title">
+      <div class="container split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>01 · The basics</p>
+          <h2 id="gi-title" data-split>What the glycemic index means</h2>
+          <p class="lead" data-reveal>The glycemic index is a ranking of carbohydrate foods by how quickly they raise blood glucose after eating.</p>
+          <p data-reveal>Every food is compared with pure glucose, which is given a value of 100. A food that is digested and absorbed quickly scores high. One that is digested slowly scores low.</p>
+          <div data-reveal style="padding-top:1rem"><div class="gi-scale" role="img" aria-label="Glycemic index scale: low is 55 or below, medium is 56 to 69, high is 70 and above">
+              <div class="gi-bar"><span>Low GI</span><span>Medium</span><span>High GI</span></div>
+              <div class="gi-ticks" aria-hidden="true"><span>0 – 55</span><span>56 – 69</span><span>70 – 100</span></div>
+            </div></div>
+          <table class="fact-table" data-reveal><caption class="sr-only">Glycemic index ranges</caption><tbody>
+            <tr><th scope="row">Low GI</th><td>55 or below. Slower, more gradual rise.</td></tr>
+            <tr><th scope="row">Medium GI</th><td>56 to 69.</td></tr>
+            <tr><th scope="row">High GI</th><td>70 and above. Faster, sharper rise.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="media media--portrait" data-img-reveal data-parallax="7"><img src="https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&amp;fit=crop&amp;w=1400&amp;q=75" srcset="https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&amp;fit=crop&amp;w=1400&amp;q=75 1400w, https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&amp;fit=crop&amp;w=2000&amp;q=75 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Close-up of a field of wheat" width="1000" height="1250" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+
+    <section class="section bg-forest on-dark" aria-labelledby="why-title">
+      <div class="container split split--wide-left">
+        <div class="science-card" data-reveal><svg class="gi-curve" viewBox="0 0 520 280" role="img" aria-labelledby="gi-curve-title gi-curve-desc">
+              <title id="gi-curve-title">How blood glucose responds to high and low GI foods</title>
+              <desc id="gi-curve-desc">An illustrative chart. A high GI food produces a fast, tall rise and a quick fall. A low GI food produces a slower, lower and longer rise.</desc>
+              <line x1="40" y1="20" x2="40" y2="236" stroke="currentColor" stroke-opacity="0.3"/>
+              <line x1="40" y1="236" x2="500" y2="236" stroke="currentColor" stroke-opacity="0.3"/>
+              <path class="curve curve--high" d="M40 220 C 90 220, 110 40, 160 40 S 230 215, 290 226 S 420 230, 500 230"/>
+              <path class="curve curve--low" d="M40 220 C 110 220, 150 130, 220 126 S 360 200, 500 216"/>
+              <text x="172" y="44">High GI food</text>
+              <text x="246" y="118">Low GI food</text>
+              <text x="40" y="262">Time after eating →</text>
+              <text x="48" y="32" opacity="0.7">Blood glucose</text>
+            </svg><p class="muted" style="font-size:.8rem;margin-top:.6rem">Illustrative shape only, not measured data.</p></div>
+        <div class="stack">
+          <p class="eyebrow" data-reveal>02 · Why it matters</p>
+          <h2 id="why-title" data-split>A slower rise, <em>a steadier day.</em></h2>
+          <p class="lead" data-reveal>High GI foods are absorbed quickly, so blood glucose climbs fast and falls again. Low GI foods are absorbed more slowly, so the curve is lower and longer.</p>
+          <p data-reveal class="muted">That is the whole idea. Low GI eating is not a medical treatment and it is not a licence to eat without limits. It is one sensible way of thinking about the carbohydrates a family eats every day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gi-vs-gl" aria-labelledby="gl-title">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow" data-reveal>03 · Quality and quantity</p><h2 id="gl-title" data-split>Glycemic index <em>vs</em> glycemic load</h2></div><p class="lead" data-reveal>GI tells you how fast a carbohydrate acts. Glycemic load tells you how much of it you are actually eating.</p></div>
+        <div class="compare" data-stagger>
+          <div><span class="tag">Quality</span><h3 style="margin-top:1rem">Glycemic index</h3><p>A property of the food itself. It stays the same whether you eat a spoonful or a plateful.</p></div>
+          <div><span class="tag tag--honey">Quantity</span><h3 style="margin-top:1rem">Glycemic load</h3><p>GI adjusted for portion size. Watermelon has a high GI but so little carbohydrate per slice that its glycemic load is low.</p></div>
+        </div>
+        <p class="note" style="margin-top:2rem" data-reveal>Both numbers matter. A low GI ingredient does not make a large portion of a rich dish low in glycemic load.</p>
+      </div>
+    </section>
+
+    <section class="section bg-cream" aria-labelledby="innovation-title">
+      <div class="container split">
+        <div class="intro__media">
+          <div class="media media--portrait" data-img-reveal><img src="https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&amp;fit=crop&amp;w=1400&amp;q=75" srcset="https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&amp;fit=crop&amp;w=1400&amp;q=75 1400w, https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&amp;fit=crop&amp;w=2000&amp;q=75 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Hands grinding spices in a mortar and pestle" width="900" height="1125" loading="lazy" decoding="async"></div>
+          <div class="media media--square" data-img-reveal style="background:var(--paper)"><img src="/uploads/media/original/products/sugar.png" alt="Sugarlif Low GI Sugar pack" width="600" height="600" loading="lazy" style="object-fit:contain;padding:1rem"></div>
+        </div>
+        <div class="stack">
+          <p class="eyebrow" data-reveal>04 · Sugarlif's innovation</p>
+          <h2 id="innovation-title" data-split>Real cane sugar, <em>reconsidered.</em></h2>
+          <p class="lead" data-reveal>Sugarlif Low GI Sugar begins as cane sugar. It is treated with water-based extracts of herbs and spices found in most Indian kitchens.</p>
+          <ul class="ingredient-list" data-reveal><li>Fenugreek</li><li>Turmeric</li><li>Black pepper</li><li>Ginger</li><li>Cinnamon</li><li>Gooseberry</li><li>Pomegranate</li></ul>
+          <p data-reveal>According to Sugarlif, the process can be applied to raw, refined, granular, powdered and liquid cane sugar, with no change in flavour and no bitter aftertaste. The same thinking now extends to jaggery and whole wheat atta.</p>
+          <p data-reveal><a class="link-arrow" href="/product/sugarlif-low-gi-diet-sugar">See Low GI Sugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-paper" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow" data-reveal>05 · Research and validation</p><h2 id="journey-title" data-split>What Sugarlif reports</h2></div><p class="lead" data-reveal>These statements come from Sugarlif's own published information. Certificates and detailed reports are available from the company on request.</p></div>
+        <ol class="science-steps" data-stagger style="margin-top:0">
+          <li class="science-step"><h3>Research</h3><p>Developed from Dr. C. K. Nandagopalan's research into low GI formulation across carbohydrate foods.</p></li>
+          <li class="science-step"><h3>Evaluation</h3><p>Evaluated by GI Labs (Canada), the Whistler Center for Carbohydrate Research (USA), and institutions in Australia and India.</p></li>
+          <li class="science-step"><h3>GI value</h3><p>Sugarlif states that its Low GI Sugar has a glycemic index below 50, tested by GI Labs, Canada.</p></li>
+          <li class="science-step"><h3>Manufacturing</h3><p>Made at a dedicated facility in Maharashtra that Sugarlif states is certified to the BRC Global Standard for Food Safety.</p></li>
+        </ol>
+        <div style="margin-top:3rem" data-reveal><div class="callout" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><p><strong>Sugarlif products are foods, not medicines.</strong> They are not intended to diagnose, treat, cure or prevent any disease. If you are managing diabetes or another health condition, talk to your doctor before changing your diet.</p></div></div>
+        <div class="btn-row" style="margin-top:2.5rem" data-reveal><a class="btn" href="/contact-us">Request certificates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="/faq">Read the FAQ</a></div>
+      </div>
+    </section>
+    <section class="section section--tight" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="newsletter" data-reveal>
+          <div class="stack">
+            <p class="eyebrow">The Sugarlif letter</p>
+            <h2 id="newsletter-title" class="h2">Stay inspired. Eat better. <em>Live better.</em></h2>
+          </div>
+          <div>
+            <p class="muted">Seasonal recipes, kitchen ideas and plain-spoken notes on Low GI eating. Occasional, never noisy.</p>
+            <form data-form action="/newsletter/subscribe" method="post" data-success="Thank you. You're on the list." style="margin-top:1.4rem">
+            <?= csrf_field() ?><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+              <div class="field-inline">
+                <label class="sr-only" for="nl-email">Email address</label>
+                <input id="nl-email" name="email" type="email" required placeholder="Your email address" autocomplete="email">
+                <button class="btn" type="submit">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </form>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>

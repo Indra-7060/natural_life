@@ -1,0 +1,87 @@
+{
+    "sugarlif-low-gi-diet-sugar": {
+        "id": "low-gi-sugar",
+        "template": "product-details",
+        "name": "Low GI Sugar",
+        "cat": "sweeteners",
+        "category": "Low GI Sugar",
+        "keywords": "sugar cane sweetener tea coffee baking diet",
+        "label": "1 kg",
+        "desc": "Real cane sugar with a lower glycemic index. Swap it 1:1 for regular sugar.",
+        "photo": "/uploads/media/original/products/sugar.png",
+        "tag": "Bestseller"
+    },
+    "sugarlif-low-gi-sugar-150-sachets-pack": {
+        "id": "low-gi-sugar-sachets",
+        "template": "product-sachets",
+        "name": "Low GI Sugar 150 Sachets Pack",
+        "cat": "sweeteners",
+        "category": "Low GI Sugar",
+        "keywords": "sachets sugar single serve office travel",
+        "label": "150 sachets",
+        "desc": "Sugarlif Low GI Sugar in single-serve sachets for the office, travel and the tea tray.",
+        "photo": "/uploads/media/original/products/screenshot-2026-06-15-123200.png",
+        "tag": "",
+        "homeDesc": "Single-serve sachets for the office, travel and the tea tray."
+    },
+    "sugarlif-low-gi-jaggery": {
+        "id": "low-gi-jaggery",
+        "template": "product-jaggery",
+        "name": "Low GI Jaggery",
+        "cat": "sweeteners",
+        "category": "Low GI Jaggery",
+        "keywords": "jaggery gur gul unrefined ladoo chai",
+        "label": "500 g",
+        "desc": "Unrefined jaggery made in a stainless steel plant, with a low glycemic index.",
+        "photo": "/uploads/media/original/products/jaggery.png",
+        "tag": ""
+    },
+    "sugarlif-low-gi-wheat-flour-atta": {
+        "id": "low-gi-atta",
+        "template": "product-atta",
+        "name": "Low GI Wheat Flour (Atta)",
+        "cat": "flour",
+        "category": "Low GI Wheat Flour",
+        "keywords": "atta wheat flour roti chapati paratha whole wheat",
+        "label": "3 kg",
+        "desc": "100% whole wheat atta, specially processed for a low glycemic index.",
+        "photo": "/uploads/media/original/products/atta.png",
+        "tag": "Family favourite"
+    },
+    "sugarlif-honey": {
+        "id": "honey",
+        "template": "product-honey",
+        "name": "Honey",
+        "cat": "honey",
+        "category": "Honey",
+        "keywords": "honey forest wildflower breakfast",
+        "label": "500 g",
+        "desc": "Unprocessed, unpasteurised forest honey with a floral sweetness.",
+        "photo": "/uploads/media/original/products/honey.png",
+        "tag": ""
+    },
+    "sugarlif-gulab-jamun-1-kg-pack-of-1-made-from-desi-ghee-sweetened-with-sugarlif-low-gi-diet-sugar": {
+        "id": "gulab-jamun",
+        "template": "product-gulab-jamun",
+        "name": "Gulab Jamun",
+        "cat": "sweets",
+        "category": "Traditional Sweets",
+        "keywords": "gulab jamun sweet mithai festival dessert",
+        "label": "1 kg",
+        "desc": "Made with desi ghee and sweetened with Sugarlif Low GI Sugar.",
+        "photo": "/uploads/media/original/products/gulab-jamun.png",
+        "tag": ""
+    },
+    "sugarlif-rasgollas-1-kg-pack-of-1-sweetened-with-sugarlif-low-gi-diet-sugar": {
+        "id": "rasgollas",
+        "template": "product-rasgollas",
+        "name": "Rasgollas",
+        "cat": "sweets",
+        "category": "Traditional Sweets",
+        "keywords": "rasgolla rasgulla sweet mithai dessert",
+        "label": "1 kg",
+        "desc": "Soft, spongy rasgollas sweetened with Sugarlif Low GI Sugar.",
+        "photo": "/uploads/media/original/products/rasgollas.png",
+        "tag": ""
+    }
+}

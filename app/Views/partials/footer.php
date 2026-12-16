@@ -81,6 +81,7 @@ $columns = ['Shop' => site_menu('footer_shop'), 'Company' => site_menu('footer_c
             </div>
         <?php endif ?>
 
+        <div class="footer-word" aria-hidden="true"><?= esc(setting('site_name', 'Sugarlif')) ?></div>
         <div class="footer-bottom">
             <div>© <?= date('Y') ?> <?= esc(setting('copyright_name', 'Natural Life Speciality')) ?> | All rights reserved.
                 <?php if (setting('fssai_number')): ?> · FSSAI Lic. No. <?= esc(setting('fssai_number')) ?><?php endif ?>

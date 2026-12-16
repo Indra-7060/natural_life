@@ -1,0 +1,48 @@
+/* SUGARLIF — animation states.
+   Content is fully visible without JavaScript. Hidden "from" states apply only
+   once animations.js confirms GSAP is running and adds .gsap-on to <html>. */
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+@keyframes loader-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Page loader */
+.page-loader {
+  position: fixed; inset: 0; z-index: 300; background: var(--forest); color: var(--cream);
+  display: grid; place-items: center; text-align: center;
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.9s;
+}
+.page-loader__word { font-family: var(--font-display); font-size: clamp(2.6rem, 8vw, 5rem); letter-spacing: -0.03em; color: var(--paper); }
+.page-loader__line { width: 140px; height: 1px; margin: 1.2rem auto 0; background: rgba(244, 236, 220, 0.25); position: relative; overflow: hidden; }
+.page-loader__line::after { content: ""; position: absolute; inset: 0; background: var(--honey); transform-origin: left; animation: loader-fill 0.9s var(--ease) forwards; }
+.page-loader__tag { margin-top: 1rem; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--honey-soft); }
+.page-loader.is-done { transform: translateY(-100%); visibility: hidden; }
+html:not(.js) .page-loader { display: none; }
+
+/* Page transition veil */
+.page-veil { position: fixed; inset: 0; z-index: 290; background: var(--forest); transform: translateY(100%); pointer-events: none; visibility: hidden; transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.5s; }
+.page-veil.is-active { transform: translateY(0); visibility: visible; transition-delay: 0s; }
+
+/* GSAP-controlled initial states */
+.gsap-on [data-reveal],
+.gsap-on [data-stagger] > *,
+.gsap-on [data-split] .word > span { will-change: transform, opacity; }
+.gsap-on [data-reveal] { opacity: 0; }
+.gsap-on [data-stagger] > * { opacity: 0; }
+.gsap-on [data-img-reveal] { clip-path: inset(100% 0 0 0); }
+.gsap-on [data-img-reveal] img { transform: scale(1.25); }
+[data-split] .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+[data-split] .word > span { display: inline-block; }
+
+/* Parallax frames: oversize the image so the travel never exposes an edge */
+.gsap-on [data-parallax] img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; }
+.skip-loader .page-loader { display: none; }
+
+/* Scroll progress */
+.scroll-progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; z-index: 70; background: var(--honey); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .marquee__track { animation: none; }
+  .page-loader { display: none; }
+}

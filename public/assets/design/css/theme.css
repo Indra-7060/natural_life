@@ -1,0 +1,92 @@
+/* SUGARLIF — Design 2 theme
+   Loaded on every page after style.css, responsive.css and animations.css.
+   It gives Design 2 its own look, taken from the Low GI Sugar pack:
+   pack navy, white and leaf green, a geometric sans for headings, squared
+   corners and flat blocks. Remove this file's <link> to fall back to the
+   original cream and forest styling.
+   1. Tokens  2. Type  3. Controls  4. Header and footer  5. Components */
+
+/* 1. Tokens --------------------------------------------------------------- */
+:root {
+  --forest: #1a2b6d;
+  --forest-deep: #111c4e;
+  --forest-soft: #2c4196;
+  --cream: #edf2fa;
+  --offwhite: #f6f8fc;
+  --paper: #ffffff;
+  --sage: #b9dca3;
+  --sage-soft: #e6f3dc;
+  --olive: #2a7636;
+  --beige: #dde6f5;
+  --honey: #7cc142;
+  --honey-soft: #dff2cd;
+  --terracotta: #267a35;
+  --ink: #141b33;
+  --muted: #535d7c;
+  --line: rgba(26, 43, 109, 0.16);
+  --line-light: rgba(255, 255, 255, 0.22);
+
+  --font-display: "Outfit", "Manrope", "Segoe UI", system-ui, sans-serif;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 10px;
+  --shadow-soft: 0 18px 44px -26px rgba(17, 28, 78, 0.45);
+  --shadow-card: 0 10px 28px -20px rgba(17, 28, 78, 0.4);
+  --block: 10px 10px 0 var(--honey);
+}
+
+/* 2. Type ----------------------------------------------------------------- */
+.display, h1, h2, h3 { font-weight: 600; letter-spacing: -0.028em; line-height: 1.08; }
+h3, .h3 { line-height: 1.2; letter-spacing: -0.015em; }
+em, .accent { font-style: normal; }
+.eyebrow {
+  gap: 0.55rem; padding: 0.42rem 0.8rem; border-radius: 6px;
+  background: var(--sage-soft); color: var(--forest); letter-spacing: 0.13em; font-size: 0.72rem;
+}
+.eyebrow::before { width: 8px; height: 8px; border-radius: 2px; background: var(--honey); }
+.on-dark .eyebrow, .bg-forest .eyebrow { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.note { border-left-width: 4px; border-left-color: var(--honey); }
+:focus-visible { outline: 3px solid #2b7de9; outline-offset: 3px; }
+.option input:focus-visible + span { outline: 3px solid #2b7de9; }
+
+/* 3. Controls ------------------------------------------------------------- */
+.btn { border-width: 2px; font-family: var(--font-display); font-weight: 600; font-size: 1rem; letter-spacing: 0; }
+.btn--sm { font-size: 0.9rem; }
+.btn--ghost { --btn-bd: var(--forest); }
+.btn--ghost-light { --btn-bd: rgba(255, 255, 255, 0.6); }
+.link-arrow { border-bottom-width: 2px; border-color: var(--honey); font-family: var(--font-display); font-weight: 600; }
+.on-dark .link-arrow { border-color: var(--honey); }
+.chip, .option span, .where a { border-width: 1.5px; border-radius: 8px; }
+.tag { border-radius: 6px; letter-spacing: 0.1em; }
+.tag--honey { color: #1f5a2a; }
+.count-badge { background: var(--honey); color: var(--forest-deep); }
+.media--arch { border-radius: var(--radius-lg); }
+
+/* 4. Header and footer ---------------------------------------------------- */
+.announce { background: var(--honey); color: var(--forest-deep); font-weight: 600; }
+.site-header { background: rgba(255, 255, 255, 0.94); border-bottom-color: var(--line); }
+.nav-link { font-family: var(--font-display); font-weight: 500; font-size: 1rem; white-space: nowrap; }
+@media (max-width: 1280px) { .nav-link { font-size: 0.92rem; } }
+.nav-link::after { height: 3px; bottom: 4px; border-radius: 2px; }
+.icon-btn { border-radius: 10px; }
+.mega__list a, .mega-card strong { font-weight: 500; }
+.page-hero::after { background: radial-gradient(closest-side, rgba(124, 193, 66, 0.28), transparent 70%); }
+.site-footer { border-top: 6px solid var(--honey); }
+.footer-word { font-weight: 700; }
+
+/* 5. Components ----------------------------------------------------------- */
+.product-card { border-width: 1.5px; }
+.product-card:hover { transform: translateY(-4px); border-color: var(--forest); box-shadow: 8px 8px 0 var(--honey-soft); }
+.product-card__media,
+.product-card:nth-child(3n + 2) .product-card__media,
+.product-card:nth-child(3n) .product-card__media { background: var(--cream); }
+.product-card__name { font-weight: 600; letter-spacing: -0.01em; }
+.wish-btn { border-radius: 10px; }
+.reason__icon { border-radius: 12px; }
+.slider-btn { border-radius: 10px; }
+.newsletter { background: var(--sage-soft); }
+.newsletter::before { background: rgba(124, 193, 66, 0.28); }
+.field-inline { border-width: 1.5px; border-radius: 12px; }
+.field-inline:focus-within { box-shadow: 0 0 0 4px rgba(26, 43, 109, 0.1); }
+.pdp__price { font-weight: 600; }

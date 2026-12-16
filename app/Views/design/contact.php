@@ -1,0 +1,64 @@
+
+    <section class="page-hero" data-hero>
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+        <p class="eyebrow" data-reveal>Contact us</p>
+        <h1 data-split style="margin-top:1rem">We would love to <em>hear from you.</em></h1>
+        <p class="lead" data-reveal>Questions about a product, an order, or where to find Sugarlif near you? Send us a note or call.</p>
+
+      </div>
+    </section>
+    <section class="section section--tight">
+      <div class="container split" style="align-items:start">
+        <div>
+          <h2 style="font-size:var(--step-2);margin-bottom:1.5rem">Send a message</h2>
+          <form id="enquiry" action="/contact-us" method="post" data-success="Thank you. We have your message and will reply soon.">
+            <?= csrf_field() ?><input type="hidden" name="last_name" value=""><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+            <div class="form-grid">
+              <div class="field"><label for="c-name">Full name</label><input id="c-name" name="first_name" minlength="2" maxlength="80" type="text" required autocomplete="name"></div>
+              <div class="field"><label for="c-phone">Phone (optional)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field field--full"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+              <div class="field field--full"><label for="c-topic">What is this about?</label><select id="c-topic" name="subject" class="select" style="border-radius:14px"><option>A product question</option><option>An order</option><option>Certificates and reports</option><option>Wholesale or retail supply</option><option>Something else</option></select></div>
+              <div class="field field--full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" minlength="10" maxlength="3000" required></textarea></div>
+              <div class="field field--full"><button class="btn" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+            </div>
+          </form>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="stack-lg">
+          <dl class="contact-card" data-reveal>
+            <div><dt>Call</dt><dd><a href="tel:+918007291595">+91 800 729 1595</a></dd></div>
+            <div><dt>Visit</dt><dd>F-7, Sacred World Mall, Wanwadi, Pune 411040, Maharashtra</dd></div>
+            <div><dt>Company</dt><dd>Natural Life Speciality Pvt. Ltd.</dd></div>
+          </dl>
+          <div class="where" data-reveal><span class="muted" style="font-size:.85rem">Also on</span>
+            <a href="https://www.amazon.in/s?k=sugarlif" rel="noopener" target="_blank">Amazon</a><a href="https://www.flipkart.com/search?q=sugarlif" rel="noopener" target="_blank">Flipkart</a><a href="https://www.jiomart.com/search/sugarlif" rel="noopener" target="_blank">JioMart</a><a href="https://www.1mg.com/search/all?name=sugarlif" rel="noopener" target="_blank">1mg</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--tight" aria-label="Map">
+      <div class="container"><iframe class="map-frame" title="Map showing Sacred World Mall, Wanwadi, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sacred+World+Mall,+Wanwadi,+Pune+411040&amp;output=embed"></iframe></div>
+    </section>
+    <section class="section section--tight" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="newsletter" data-reveal>
+          <div class="stack">
+            <p class="eyebrow">The Sugarlif letter</p>
+            <h2 id="newsletter-title" class="h2">Stay inspired. Eat better. <em>Live better.</em></h2>
+          </div>
+          <div>
+            <p class="muted">Seasonal recipes, kitchen ideas and plain-spoken notes on Low GI eating. Occasional, never noisy.</p>
+            <form data-form action="/newsletter/subscribe" method="post" data-success="Thank you. You're on the list." style="margin-top:1.4rem">
+            <?= csrf_field() ?><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+              <div class="field-inline">
+                <label class="sr-only" for="nl-email">Email address</label>
+                <input id="nl-email" name="email" type="email" required placeholder="Your email address" autocomplete="email">
+                <button class="btn" type="submit">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </form>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>

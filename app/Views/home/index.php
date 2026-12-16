@@ -6,51 +6,59 @@ $leaf = '<svg viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-wid
 ?>
 
 <!-- ============================ HERO ============================ -->
-<section class="herox" data-hero aria-roledescription="carousel" aria-label="Featured">
+<section class="pack-hero" data-hero aria-roledescription="carousel" aria-label="Featured">
     <div class="shell">
-        <div class="herox__stage">
-            <div class="herox__media" aria-hidden="true">
-                <?php foreach ($banners as $i => $b): ?>
-                    <img class="herox__img <?= $i === 0 ? 'is-active' : '' ?>" data-hero-img src="<?= media_url($b['image'], 'lg') ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?> width="1600" height="770">
-                <?php endforeach ?>
+        <div class="pack-hero__grid">
+            <div class="pack-hero__leaf" aria-hidden="true"></div>
+            <div class="pack-hero__visual">
+                <div class="pack-hero__shot">
+                    <?php foreach ($banners as $i => $b): ?>
+                        <img class="herox__img <?= $i === 0 ? 'is-active' : '' ?>" data-hero-img src="<?= media_url($b['image'], 'lg') ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?> width="1600" height="770">
+                    <?php endforeach ?>
+                </div>
+                <div class="pack-hero__badge" aria-hidden="true"><div><b>Low GI</b><span>Tested at<br>GI Labs, Canada</span></div></div>
             </div>
-            <div class="herox__shade" aria-hidden="true"></div>
 
-            <div class="herox__content">
+            <div class="pack-hero__copy">
                 <?php foreach ($banners as $i => $b): ?>
                     <div class="herox__slide <?= $i === 0 ? 'is-active' : '' ?>" data-hero-slide <?= $i === 0 ? '' : 'aria-hidden="true"' ?>>
                         <?php if ($b['eyebrow']): ?><span class="eyebrow eyebrow--light"><?= esc($b['eyebrow']) ?></span><?php endif ?>
-                        <<?= $i === 0 ? 'h1' : 'p' ?> class="herox__title h-display"><?= esc($b['heading']) ?></<?= $i === 0 ? 'h1' : 'p' ?>>
-                        <?php if ($b['subheading']): ?><p class="herox__sub"><?= esc($b['subheading']) ?></p><?php endif ?>
-                        <div class="herox__actions">
+                        <<?= $i === 0 ? 'h1' : 'p' ?> class="pack-hero__title"><?php
+                            $words = explode(' ', trim($b['heading']));
+                            $accent = array_splice($words, -max(1, (int) ceil(count($words) * .4)));
+                        ?><?= esc(implode(' ', $words)) ?> <em><?= esc(implode(' ', $accent)) ?></em></<?= $i === 0 ? 'h1' : 'p' ?>>
+                        <?php if ($b['subheading']): ?><p class="pack-hero__sub"><?= esc($b['subheading']) ?></p><?php endif ?>
+                        <div class="pack-hero__actions">
                             <?php if ($b['cta_label']): ?><a class="btn btn-ivory btn-lg" href="<?= menu_href($b['cta_url'] ?: '/shop') ?>" <?= $i === 0 ? '' : 'tabindex="-1"' ?>><?= esc($b['cta_label']) ?> <i class="bi bi-arrow-right"></i></a><?php endif ?>
                             <a class="link-arrow" href="<?= site_url('glycemic-index') ?>" <?= $i === 0 ? '' : 'tabindex="-1"' ?>>What is Low GI? <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 <?php endforeach ?>
-            </div>
-
-            <?php if (count($banners) > 1): ?>
-                <div class="herox__controls">
-                    <div class="herox__dots" role="tablist" aria-label="Choose slide">
-                        <?php foreach ($banners as $i => $b): ?>
-                            <button class="herox__dot <?= $i === 0 ? 'is-active' : '' ?>" type="button" role="tab" data-hero-dot="<?= $i ?>" aria-label="Slide <?= $i + 1 ?>: <?= esc($b['eyebrow'] ?: $b['heading'], 'attr') ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"></button>
-                        <?php endforeach ?>
+                <?php if (count($banners) > 1): ?>
+                    <div class="pack-hero__controls">
+                        <div class="herox__dots" role="tablist" aria-label="Choose slide">
+                            <?php foreach ($banners as $i => $b): ?>
+                                <button class="herox__dot <?= $i === 0 ? 'is-active' : '' ?>" type="button" role="tab" data-hero-dot="<?= $i ?>" aria-label="Slide <?= $i + 1 ?>: <?= esc($b['eyebrow'] ?: $b['heading'], 'attr') ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"></button>
+                            <?php endforeach ?>
+                        </div>
                     </div>
-                </div>
-            <?php endif ?>
-            <div class="herox__badge" aria-hidden="true"><div><b>Low GI</b><span>Tested at<br>GI Labs, Canada</span></div></div>
-        </div>
-
-        <?php if ($p = $sec('proof')): $icons = ['patch-check', 'hourglass-split', 'shield-check', 'emoji-smile']; ?>
-            <div class="proofx reveal-group">
-                <?php foreach (section_items($p) as $n => $item): ?>
-                    <div class="proofx__item"><i class="bi bi-<?= $icons[$n % 4] ?>" aria-hidden="true"></i><div><b><?= esc($item['title'] ?? '') ?></b><span><?= esc($item['text'] ?? '') ?></span></div></div>
-                <?php endforeach ?>
+                <?php endif ?>
             </div>
-        <?php endif ?>
+        </div>
     </div>
 </section>
+
+<?php if ($p = $sec('proof')): $icons = ['patch-check', 'hourglass-split', 'shield-check', 'emoji-smile']; ?>
+<div class="pack-strip">
+    <div class="shell">
+        <div class="proofx reveal-group">
+            <?php foreach (section_items($p) as $n => $item): ?>
+                <div class="proofx__item"><i class="bi bi-<?= $icons[$n % 4] ?>" aria-hidden="true"></i><div><b><?= esc($item['title'] ?? '') ?></b><span><?= esc($item['text'] ?? '') ?></span></div></div>
+            <?php endforeach ?>
+        </div>
+    </div>
+</div>
+<?php endif ?>
 
 <!-- ============================ FEATURED COLLECTION ============================ -->
 <?php if (($f = $sec('featured')) && $featured): $lead = $featured[0]; $rest = array_slice($featured, 1); ?>
@@ -61,7 +69,7 @@ $leaf = '<svg viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-wid
             <div><?= rich($f['body']) ?><?php if ($f['cta_label']): ?><a class="link-arrow mt-3" href="<?= menu_href($f['cta_url']) ?>"><?= esc($f['cta_label']) ?> <i class="bi bi-arrow-right"></i></a><?php endif ?></div>
         </div>
         <div class="showcase">
-            <a class="showcase__lead reveal reveal--left" href="<?= site_url('product/' . $lead['slug']) ?>" data-zoom>
+            <a class="showcase__lead reveal" href="<?= site_url('product/' . $lead['slug']) ?>">
                 <img src="<?= media_url($lead['image'], 'lg') ?>" alt="<?= esc($lead['name'], 'attr') ?>" loading="lazy" width="1254" height="1254">
                 <span class="showcase__body">
                     <span class="badge-tag badge-tag--soft">Our original</span>
@@ -215,7 +223,10 @@ $leaf = '<svg viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-wid
 <section class="section">
     <div class="shell">
         <div class="section-head reveal">
-            <div><span class="eyebrow"><?= esc($b['eyebrow']) ?></span><h2><?= esc($b['heading']) ?></h2></div>
+            <div><span class="eyebrow"><?= esc($b['eyebrow']) ?></span><h2><?php
+                            $words = explode(' ', trim($b['heading']));
+                            $accent = array_splice($words, -max(1, (int) ceil(count($words) * .4)));
+                        ?><?= esc(implode(' ', $words)) ?> <em><?= esc(implode(' ', $accent)) ?></em></h2></div>
             <a class="link-arrow" href="<?= site_url('shop') ?>">View all products <i class="bi bi-arrow-right"></i></a>
         </div>
         <div class="product-grid product-grid--4 reveal-group">

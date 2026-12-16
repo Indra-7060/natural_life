@@ -11,6 +11,10 @@ use CodeIgniter\Router\RouteCollection;
  */
 
 // ---------------------------------------------------------------- storefront
+foreach (\App\Controllers\Collection::PAGES as $path => $title) {
+    $routes->get($path, 'Collection::show/' . $path);
+}
+
 $routes->get('/', 'Home::index');
 
 $routes->get('shop', 'Shop::index');

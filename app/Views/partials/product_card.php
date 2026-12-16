@@ -18,15 +18,15 @@ $wished  = in_array((int) $p['id'], $wishlistIds ?? [], true);
         <?php elseif ($onSale): ?><span class="badge-tag badge-tag--sale">Sale −<?= discount_percent($p['regular_price'], $p['sale_price']) ?>%</span><?php endif ?>
     </div>
     <button class="pcard__wish <?= $wished ? 'is-on' : '' ?>" type="button" data-wishlist="<?= (int) $p['id'] ?>" aria-pressed="<?= $wished ? 'true' : 'false' ?>" aria-label="<?= $wished ? 'Remove from wishlist' : 'Add to wishlist' ?>: <?= esc($p['name'], 'attr') ?>"><i class="bi bi-heart"></i></button>
-    <div class="pcard__quick">
-        <button class="btn btn-ivory" type="button" data-quick-view="<?= esc($p['slug'], 'attr') ?>"><i class="bi bi-eye"></i> Quick view</button>
-    </div>
     <div class="pcard__body">
         <?php if (! empty($p['category_name'])): ?><div class="pcard__cat"><?= esc($p['category_name']) ?></div><?php endif ?>
         <h3 class="pcard__name"><a href="<?= $url ?>"><?= esc($p['name']) ?></a></h3>
         <?php if (! empty($p['tagline'])): ?><p class="pcard__tag"><?= esc($p['tagline']) ?></p><?php endif ?>
         <div class="pcard__foot">
             <div class="price"><?= product_price_html($p) ?></div>
+            <div class="pcard__quick">
+                <button class="btn btn-ivory" type="button" data-quick-view="<?= esc($p['slug'], 'attr') ?>"><i class="bi bi-eye"></i> Quick view</button>
+            </div>
             <?php if ($out): ?>
                 <a class="pcard__add" href="<?= $url ?>">View details</a>
             <?php elseif ($p['type'] === 'variable'): ?>

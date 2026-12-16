@@ -1,10 +1,14 @@
+<?php $count = array_sum(array_column($lines, 'quantity')); ?>
+<h1 class="bag-heading">Your bag <span aria-live="polite"><?= $count ?> <?= $count === 1 ? 'item' : 'items' ?></span></h1>
 <?php if (!$lines): ?>
-<div class="empty-state" style="padding:5rem 1rem">
-  <h2 style="font-size:var(--step-3)">Your bag is empty</h2>
-  <p style="margin:1rem 0 2rem">Start with the kitchen staples.</p>
+<div class="bag-empty">
+  <div>
+    <h2>Your bag is empty</h2>
+    <p>Start with the kitchen staples.</p>
+  </div>
   <a class="btn" href="/shop">Explore our products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
-<?php endif ?>
+<?php else: ?>
 <div class="cart-layout">
   <ul aria-label="Items in your bag">
     <?php foreach ($lines as $line): $url = site_url('product/' . $line['slug']); ?>
@@ -37,21 +41,20 @@
       <p><?= $totals['free_remaining'] > 0 ? 'Add '.money($totals['free_remaining']).' more to qualify for free shipping.' : 'Your order qualifies for free shipping.' ?></p>
     </div>
     <?php endif ?>
-    <?php if ($lines): ?>
     <form class="field-inline" method="post" action="/cart/coupon<?= $totals['coupon_code'] ? '/remove' : '' ?>">
       <?= csrf_field() ?>
       <input name="code" aria-label="Coupon code" placeholder="Coupon code" value="<?= esc($totals['coupon_code'] ?? '') ?>" <?= $totals['coupon_code']?'readonly':'required' ?>>
       <button class="btn btn--sm"><?= $totals['coupon_code']?'Remove':'Apply' ?></button>
     </form>
-    <?php endif ?>
     <dl>
       <div><dt>Subtotal</dt><dd><?= money($totals['subtotal']) ?></dd></div>
       <?php if ($totals['discount']): ?><div><dt>Discount</dt><dd>−<?= money($totals['discount']) ?></dd></div><?php endif ?>
-      <div><dt>Shipping</dt><dd><?= !$lines ? 'Calculated at checkout' : ($totals['shipping'] ? money($totals['shipping']) : 'Free') ?></dd></div>
+      <div><dt>Shipping</dt><dd><?= $totals['shipping'] ? money($totals['shipping']) : 'Free' ?></dd></div>
       <div class="summary__total"><dt>Total</dt><dd><?= money($totals['total']) ?></dd></div>
     </dl>
-    <a <?= $lines ? 'href="/checkout"' : 'aria-disabled="true"' ?> class="btn btn--block" style="margin-top:1.6rem">Proceed to checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="/checkout" class="btn btn--block" style="margin-top:1.6rem">Proceed to checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p class="muted" style="font-size:.8rem;margin-top:1rem;text-align:center">Taxes included where applicable.</p>
     <p style="text-align:center;margin-top:1rem"><a class="link-arrow" href="/shop" style="font-size:.88rem">Continue shopping</a></p>
   </aside>
 </div>
+<?php endif ?>

@@ -5,7 +5,7 @@
         <p class="eyebrow" data-reveal>Shop by category</p>
         <h1 style="margin-top:1rem" data-cat-title>Low GI Sugar &amp; Jaggery</h1>
         <p class="lead" data-cat-intro>Cane sugar and jaggery made with Sugarlif&#x27;s Low GI process. Use them exactly as you use the regular kind.</p>
-        <div class="cat-tiles" style="margin-top:2.5rem" data-reveal><a class="cat-tile" href="/product-category?cat=sweeteners" data-filter="sweeteners"><strong>Low GI Sugar &amp; Jaggery</strong><span>3 products</span></a><a class="cat-tile" href="/product-category?cat=flour" data-filter="flour"><strong>Low GI Wheat Flour</strong><span>1 products</span></a><a class="cat-tile" href="/product-category?cat=honey" data-filter="honey"><strong>Honey</strong><span>1 products</span></a><a class="cat-tile" href="/product-category?cat=sweets" data-filter="sweets"><strong>Traditional Sweets</strong><span>2 products</span></a></div>
+        <div class="cat-tiles" data-reveal><a class="cat-tile" href="/product-category?cat=sweeteners" data-filter="sweeteners"><strong>Low GI Sugar &amp; Jaggery</strong><span>3 products</span></a><a class="cat-tile" href="/product-category?cat=flour" data-filter="flour"><strong>Low GI Wheat Flour</strong><span>1 product</span></a><a class="cat-tile" href="/product-category?cat=honey" data-filter="honey"><strong>Honey</strong><span>1 product</span></a><a class="cat-tile" href="/product-category?cat=sweets" data-filter="sweets"><strong>Traditional Sweets</strong><span>2 products</span></a></div>
       </div>
     </section>
     <section class="section section--tight">

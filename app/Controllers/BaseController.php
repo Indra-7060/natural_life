@@ -130,11 +130,14 @@ abstract class BaseController extends Controller
     /** JSON payload shared by every cart endpoint so the drawer and badges stay in sync. */
     protected function cartPayload(array $extra = []): array
     {
+        $cart = ['lines' => $this->cart->lines(), 'totals' => $this->cart->totals()];
+        $view = $this->request->getPost('cart_view') === 'bag' ? 'bag' : 'drawer';
+
         return array_merge([
             'ok'     => true,
             'count'  => $this->cart->count(),
-            'totals' => $this->cart->totals(),
-            'drawer' => view('partials/cart_drawer_body', ['lines' => $this->cart->lines(), 'totals' => $this->cart->totals()]),
+            'totals' => $cart['totals'],
+            $view    => view($view === 'bag' ? 'design/bag' : 'partials/cart_drawer_body', $cart),
             'csrf'   => csrf_hash(),
         ], $extra);
     }

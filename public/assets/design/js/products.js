@@ -92,6 +92,43 @@
     });
   }
 
+  const bag = document.querySelector("[data-cart]");
+
+  async function changeCart(url, fields, suggestion) {
+    if (bag) {
+      fields.cart_view = "bag";
+      bag.setAttribute("aria-busy", "true");
+    }
+    try {
+      const result = await S.post(url, fields);
+      store.count = result.count;
+      if (!bag) return;
+      const coupon = bag.querySelector("[name=code]:not([readonly])");
+      const active = document.activeElement;
+      const line = active.form?.elements.item_id?.value;
+      const control = active.closest(".qty") ? [...active.parentElement.children].indexOf(active) : -1;
+      // The recommendations move when the bag grows above them.
+      const top = suggestion?.getBoundingClientRect().top;
+      const previousY = scrollY;
+      const height = bag.offsetHeight;
+      bag.innerHTML = result.bag;
+      const nextCoupon = bag.querySelector("[name=code]:not([readonly])");
+      if (coupon && nextCoupon) nextCoupon.value = coupon.value;
+      if (line && control >= 0) {
+        const row = bag.querySelector('input[name=item_id][value="' + line + '"]');
+        row?.form.querySelector(".qty").children[control]?.focus({preventScroll:true});
+      }
+      if (suggestion && top < innerHeight && top > 0) {
+        const y = previousY + bag.offsetHeight - height;
+        if (S.lenis) { S.lenis.resize(); S.lenis.scrollTo(y, {immediate:true}); }
+        else window.scrollTo({top:y, behavior:"instant"});
+      }
+      window.ScrollTrigger?.refresh();
+    } finally {
+      bag?.removeAttribute("aria-busy");
+    }
+  }
+
   function initActions() {
     document.addEventListener("click", async event => {
       const btn = event.target.closest("[data-add-to-cart],[data-wish]");
@@ -99,6 +136,7 @@
       event.preventDefault();
       const p = S.findProduct(btn.dataset.wish || btn.dataset.addToCart);
       if (!p) return;
+      if (bag?.hasAttribute("aria-busy") && btn.hasAttribute("data-add-to-cart")) return;
       btn.disabled = true;
       try {
         if (btn.hasAttribute("data-wish")) {
@@ -113,11 +151,9 @@
           const label = form?.querySelector("input[name=variant]:checked")?.value || btn.dataset.variant;
           const variant = S.findVariant(p,label);
           const quantity = form?.querySelector("input[name=qty]")?.value || 1;
-          const result = await S.post("/cart/add", {
+          await changeCart("/cart/add", {
             product_id:p.productId, variation_id:variant.variationId || "", quantity
-          });
-          store.count = result.count;
-          if (document.querySelector("[data-cart]")) { location.reload(); return; }
+          }, btn);
           S.toast(p.name + " (" + variant.label + ") added to your bag", "/cart", "View bag");
         }
         updateBadges(true);
@@ -128,16 +164,32 @@
       }
     });
 
-    document.querySelectorAll("[data-line-qty]").forEach(input => {
-      const submit = () => {
-        if (!input.reportValidity()) return;
-        input.name = "quantity";
-        input.form.requestSubmit();
-      };
-      input.addEventListener("change", submit);
-      input.addEventListener("keydown", event => {
-        if (event.key === "Enter") { event.preventDefault(); submit(); }
-      });
+    if (!bag) return;
+    bag.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (bag.hasAttribute("aria-busy")) return;
+      const form = event.target;
+      const button = event.submitter;
+      const fields = Object.fromEntries(new FormData(form));
+      const input = form.querySelector("[data-line-qty]");
+      if (input) fields.quantity = button?.value || input.value;
+      try {
+        await changeCart(button?.getAttribute("formaction") || form.action, fields);
+        updateBadges(true);
+      } catch (error) {
+        if (input) input.value = input.defaultValue;
+        S.toast(error instanceof SyntaxError ? "Refresh the page and try again." : error.message);
+      }
+    });
+    bag.addEventListener("change", event => {
+      const input = event.target;
+      if (input.matches("[data-line-qty]") && input.value !== input.defaultValue) input.form.requestSubmit();
+    });
+    bag.addEventListener("keydown", event => {
+      if (event.key === "Enter" && event.target.matches("[data-line-qty]")) {
+        event.preventDefault();
+        event.target.form.requestSubmit();
+      }
     });
   }
 

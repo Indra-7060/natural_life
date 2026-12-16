@@ -113,7 +113,8 @@
       var link = event.target.closest('a[href^="#"]');
       if (!link) return;
       var id = link.getAttribute("href").slice(1);
-      var target = id ? document.getElementById(id) : null;
+      if (!id) { event.preventDefault(); return; }
+      var target = document.getElementById(id);
       if (!target) return;
       event.preventDefault();
       if (S.lenis) S.lenis.scrollTo(target, { offset: -90 });
@@ -141,7 +142,29 @@
     S._toastTimer = window.setTimeout(function () { toast.classList.remove("is-visible"); }, 3600);
   };
 
+  // Native forms (e.g. account settings) can redirect back with a flash message.
+  // Consume the position once, only on the same route. Leave navigation and anchors alone.
+  function initFormPosition() {
+    const key = "sugarlif:form-position";
+    window.addEventListener("submit", event => {
+      if (event.defaultPrevented || event.target.method !== "post" || event.target.target) return;
+      try {
+        sessionStorage.setItem(key, JSON.stringify({path: location.pathname, y: scrollY, time: Date.now()}));
+      } catch (_) { /* Storage can be disabled. */ }
+    });
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      if (!saved || !saved.y || location.hash || saved.path !== location.pathname || Date.now() - saved.time > 60000) return;
+      const flash = document.querySelector("main .flash");
+      if (!flash) return;
+      window.scrollTo({top: saved.y, behavior: "instant"});
+      if (flash.getBoundingClientRect().bottom < 100) S.toast(flash.textContent.trim());
+    } catch (_) { /* Keep native scrolling when storage is unavailable. */ }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initFormPosition();
     initLoader();
     initAnnouncements();
     initPageTransitions();

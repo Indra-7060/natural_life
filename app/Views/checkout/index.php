@@ -16,7 +16,6 @@ $states = indian_states();
 </section>
 <section class="section--tight">
     <div class="shell">
-        <?= $this->include('partials/flash') ?>
         <form class="checkout-layout" action="<?= site_url('checkout') ?>" method="post" novalidate>
             <?= csrf_field() ?>
             <div>

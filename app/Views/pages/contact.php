@@ -23,7 +23,6 @@ $tel    = preg_replace('/[^0-9+]/', '', (string) setting('contact_phone'));
             </div>
             <div class="form-card" id="enquiry" style="color:var(--ink)">
                 <h2 class="h3" style="color:var(--forest-deep)">Send us a message</h2>
-                <?= $this->include('partials/flash') ?>
                 <form action="<?= site_url('contact-us') ?>" method="post" novalidate>
                     <?= csrf_field() ?>
                     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">

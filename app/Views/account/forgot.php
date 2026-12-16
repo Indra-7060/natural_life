@@ -1,8 +1,7 @@
 <?= $this->extend('layouts/site') ?>
 <?= $this->section('content') ?>
-<section class="section">
+<section class="account-access">
     <div class="shell" style="max-width:560px">
-        <?= $this->include('partials/flash') ?>
         <div class="form-card">
             <span class="eyebrow">My account</span>
             <h1 class="h2 mt-3">Reset your password</h1>

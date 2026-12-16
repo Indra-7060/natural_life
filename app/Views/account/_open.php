@@ -1,5 +1,5 @@
 <?php
-/** Opens the account area: hero, side navigation, flash. Closed by account/_close. */
+/** Opens the account area: hero and side navigation. Closed by account/_close. */
 $links = ['dashboard' => ['my-account', 'Overview', 'grid'], 'orders' => ['my-account/orders', 'Orders', 'box-seam'], 'addresses' => ['my-account/addresses', 'Addresses', 'geo-alt'], 'profile' => ['my-account/profile', 'Account details', 'person']];
 $current = $accountView === 'order' ? 'orders' : $accountView;
 ?>
@@ -19,4 +19,3 @@ $current = $accountView === 'order' ? 'orders' : $accountView;
             <li><a href="<?= site_url('my-account/logout') ?>"><i class="bi bi-box-arrow-right"></i> Sign out</a></li>
         </ul>
         <div>
-            <?= $this->include('partials/flash') ?>

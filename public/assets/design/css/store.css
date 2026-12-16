@@ -62,3 +62,16 @@ main .empty-state { padding:clamp(1.25rem,3vw,2.5rem) 1rem; }
   .bag-empty .btn { width:100%; }
   .shop-toolbar { gap:.5rem; margin-bottom:1rem; }
 }
+
+/* Account access and shared form feedback */
+.site-notices .flash { margin:1rem 0 0; padding:.65rem 1rem; font-size:.9rem; }
+.account-access { padding-block:clamp(1rem,1.6vw,1.5rem) 2rem; }
+.account-access .crumbs { margin-bottom:.85rem; }
+.account-access :is(.auth__pane,.form-card) { padding:clamp(1rem,2vw,2rem); }
+.account-access .auth__pane { min-width:0; scroll-margin-top:calc(var(--header-h) + 1rem); }
+.account-access .auth__pane h2 { font-size:1.65rem; margin-bottom:.25rem; }
+.account-access .auth__pane .muted { font-size:.95rem; margin-bottom:.5rem; }
+.account-access .form-label { margin-bottom:.25rem; }
+.account-access .form-control { padding:.6rem .8rem; min-height:44px; }
+.account-access .auth__pane form > .small { margin-bottom:.85rem; }
+.account-access .auth__pane form > .small a { text-decoration:underline; text-underline-offset:3px; }

@@ -53,8 +53,9 @@ $ogImage  = $seo['og_image'] ?: media_url(setting('logo'), 'original');
 <body class="<?= $isHome ? 'home' : ($designPage ? '' : 'store-page') ?>" data-base="<?= rtrim(site_url(), '/') ?>" data-csrf-name="<?= csrf_token() ?>">
 <?php require __DIR__ . '/../design/header.php' ?>
 <main id="main">
-    <?php if (session('success') || session('error') || session('info') || ($designPage && session('errors'))): ?>
-        <div class="container"><?= $this->include('partials/flash') ?></div>
+    <?php // Registration feedback is rendered inside the #register panel. ?>
+    <?php if (session('form') !== 'register' && (session('success') || session('error') || session('info') || session('errors'))): ?>
+        <div class="<?= $designPage ? 'container' : 'shell' ?> site-notices"><?= $this->include('partials/flash') ?></div>
     <?php endif ?>
     <?php if ($designPage): ?>
         <?= $this->include('design/' . $designPage) ?>

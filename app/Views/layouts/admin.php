@@ -28,7 +28,7 @@ $counts = ['admin/orders' => $newOrders ?? 0, 'admin/enquiries' => $newEnquiries
 <div class="a-shell">
     <aside class="a-side" id="adminSide">
         <a class="a-side__brand text-decoration-none" href="<?= site_url('admin') ?>">
-            <img src="<?= media_url(setting('logo_light'), 'original') ?>" alt="Sugarlif"><span>Admin</span>
+            <img src="<?= media_url(setting('logo'), 'original') ?>" alt="Sugarlif"><span>Admin</span>
         </a>
         <nav class="a-nav" aria-label="Admin">
             <?php foreach (AdminController::NAV as $group => $items):

@@ -37,7 +37,7 @@ class Banners extends CrudController
         foreach ($rows as &$b) {
             $pos               = array_search($b['id'], $live);
             $b['button_label'] = $b['cta_label'] ? $b['cta_label'] . ' → ' . ($b['cta_url'] ?: '/shop') : 'No button';
-            $b['slide_label']  = $pos === false ? 'Not shown' : ($pos + 1) . ' of ' . count($live);
+            $b['slide_label']  = $pos === false ? 'Not shown' : ($pos + 1) . "\u{00A0}of\u{00A0}" . count($live);
         }
 
         return $rows;

@@ -20,7 +20,7 @@ class Testimonials extends CrudController
     protected string $publicUrl   = '/';
     protected array $fields       = [
         'name'       => ['label' => 'Customer name', 'type' => 'text', 'rules' => 'required|max_length[120]', 'col' => 6, 'section' => 'Customer', 'help' => 'Its first letter is shown as the avatar.'],
-        'meta'       => ['label' => 'Detail line', 'type' => 'text', 'rules' => 'permit_empty|max_length[160]', 'col' => 6, 'help' => 'Shown after the name, e.g. “ · Sugarlif user for 2 years”.'],
+        'meta'       => ['label' => 'Detail line', 'type' => 'text', 'rules' => 'permit_empty|max_length[160]', 'col' => 6, 'help' => 'Shown with the name, e.g. “Sugarlif user since 2 years · Amazon Customer”.'],
         'title'      => ['label' => 'Headline', 'type' => 'text', 'rules' => 'permit_empty|max_length[190]', 'section' => 'Testimonial', 'help' => 'Optional short summary shown above the quote.'],
         'content'    => ['label' => 'What they said', 'type' => 'textarea', 'rows' => 6, 'rules' => 'required|max_length[3000]', 'help' => 'Use their own words. Line breaks are kept. Hindi text is supported.'],
         'rating'     => ['label' => 'Rating', 'type' => 'select', 'options' => [5 => '★★★★★  5 stars', 4 => '★★★★  4 stars', 3 => '★★★  3 stars', 2 => '★★  2 stars', 1 => '★  1 star'], 'rules' => 'required|in_list[1,2,3,4,5]', 'col' => 4, 'section' => 'Display'],
@@ -44,7 +44,7 @@ class Testimonials extends CrudController
             $pos                = array_search($t['id'], $live);
             $t['quote_preview'] = trim(($t['title'] ? $t['title'] . ' — ' : '') . plain((string) $t['content'], 90));
             $t['stars']         = str_repeat('★', (int) $t['rating']) . str_repeat('☆', 5 - (int) $t['rating']);
-            $t['slide_label']   = $pos === false ? 'Not shown' : ($pos + 1) . ' of ' . count($live);
+            $t['slide_label']   = $pos === false ? 'Not shown' : ($pos + 1) . "\u{00A0}of\u{00A0}" . count($live);
         }
 
         return $rows;

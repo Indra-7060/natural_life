@@ -22,9 +22,13 @@ class Enquiries extends AdminController
             $model->where('status', $status);
         }
 
+        $rows   = $model->orderBy('id', 'DESC')->paginate(20, 'admin');
+        $counts = array_column(db_connect()->query('SELECT status, COUNT(*) n FROM contact_enquiries GROUP BY status')->getResultArray(), 'n', 'status');
+
         return $this->render('admin/inbox/enquiries', [
             'title' => 'Enquiries', 'breadcrumbs' => [['Inbox', null], ['Enquiries', null]],
-            'rows' => $model->orderBy('id', 'DESC')->paginate(20, 'admin'), 'pager' => $model->pager, 'q' => $q, 'status' => $status, 'statuses' => self::STATUSES,
+            'rows' => $rows, 'pager' => $model->pager, 'q' => $q, 'status' => $status, 'statuses' => self::STATUSES,
+            'counts' => array_map('intval', $counts), 'found' => $model->pager->getTotal('admin'),
         ]);
     }
 
@@ -40,9 +44,12 @@ class Enquiries extends AdminController
             $enquiry['status'] = 'read';
         }
 
+        $others   = $model->where('email', $enquiry['email'])->where('id !=', $id)->countAllResults();
+        $customer = model('CustomerModel')->select('id')->where('email', $enquiry['email'])->first();
+
         return $this->render('admin/inbox/enquiry', [
             'title' => 'Enquiry from ' . $enquiry['first_name'], 'breadcrumbs' => [['Inbox', null], ['Enquiries', site_url('admin/enquiries')], ['#' . $id, null]],
-            'enquiry' => $enquiry, 'statuses' => self::STATUSES,
+            'enquiry' => $enquiry, 'statuses' => self::STATUSES, 'others' => $others, 'customerId' => $customer['id'] ?? null,
         ]);
     }
 

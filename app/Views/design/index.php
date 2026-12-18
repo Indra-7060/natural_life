@@ -242,7 +242,7 @@
           </div>
           <p data-reveal><a class="btn" href="/our-story">Read Our Story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
-        <div class="media media--landscape story-range" data-img-reveal><img src="https://natural-life.in/wp-content/uploads/2026/06/product-group.png" alt="The Sugarlif range: Low GI Sugar, wheat flour, jaggery and honey" width="558" height="447" loading="lazy" decoding="async"></div>
+        <div class="media media--landscape story-range" data-img-reveal><img src="/uploads/media/original/pages/product-group.png" alt="The Sugarlif range: Low GI Sugar, wheat flour, jaggery and honey" width="558" height="447" loading="lazy" decoding="async"></div>
       </div>
     </section>
 

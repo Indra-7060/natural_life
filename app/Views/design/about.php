@@ -21,7 +21,7 @@
             <div class="stat"><strong>1:1</strong><span>Swap for regular sugar in any recipe</span></div>
           </div>
         </div>
-        <div class="media media--landscape" data-img-reveal style="background:var(--cream)"><img src="https://natural-life.in/wp-content/uploads/2024/07/about_img.png" alt="Sugarlif brand image from the About page" width="1200" height="900" loading="lazy" style="object-fit:contain"></div>
+        <div class="media media--landscape" data-img-reveal style="background:var(--cream)"><img src="/uploads/media/original/pages/about-story.png" alt="Sugarlif brand image from the About page" width="659" height="629" loading="lazy" style="object-fit:contain"></div>
       </div>
     </section>
 

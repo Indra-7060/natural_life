@@ -124,7 +124,7 @@ abstract class CrudController extends AdminController
     protected function form(?array $row): string
     {
         return $this->render('admin/crud/form', [
-            'title'       => ($row ? 'Edit ' : 'Add ') . strtolower($this->singular),
+            'title'       => ($row ? 'Edit ' : 'Add ') . admin_lower($this->singular),
             'breadcrumbs' => array_filter([[$this->group, null], [$this->plural, site_url($this->path) . $this->contextQuery()], [$row ? 'Edit' : 'Add', null]], static fn ($b) => $b[0] !== ''),
             'row'         => $row,
             'fields'      => $this->fields($row),

@@ -11,23 +11,23 @@ $label   = static fn ($col) => is_array($col) ? $col[0] : $col;
 <div class="a-head">
     <div>
         <h1><?= esc($plural) ?></h1>
-        <p class="a-sub"><?= $q !== '' ? $total . ' result' . ($total === 1 ? '' : 's') . ' for “' . esc($q) . '”' : ($intro ? esc($intro) : $total . ' ' . esc(strtolower($total === 1 ? $singular : $plural))) ?></p>
+        <p class="a-sub"><?= $q !== '' ? $total . ' result' . ($total === 1 ? '' : 's') . ' for “' . esc($q) . '”' : ($intro ? esc($intro) : $total . ' ' . esc(admin_lower($total === 1 ? $singular : $plural))) ?></p>
     </div>
-    <?php if ($canCreate): ?><a class="btn btn-primary" href="<?= site_url($path . '/new') . $ctx ?>"><i class="bi bi-plus-lg"></i> Add <?= esc(strtolower($singular)) ?></a><?php endif ?>
+    <?php if ($canCreate): ?><a class="btn btn-primary" href="<?= site_url($path . '/new') . $ctx ?>"><i class="bi bi-plus-lg"></i> Add <?= esc(admin_lower($singular)) ?></a><?php endif ?>
 </div>
 
 <div class="panel">
     <?php if ($searchable): ?>
         <form class="filters-bar" method="get" action="<?= site_url($path) ?>">
             <?php if ($ctx): parse_str(ltrim($ctx, '?'), $ctxParams); foreach ($ctxParams as $k => $v): ?><input type="hidden" name="<?= esc($k, 'attr') ?>" value="<?= esc($v, 'attr') ?>"><?php endforeach; endif ?>
-            <div class="filters-bar__search grow"><i class="bi bi-search" aria-hidden="true"></i><input class="form-control" type="search" name="q" value="<?= esc($q, 'attr') ?>" placeholder="Search <?= esc(strtolower($plural), 'attr') ?>" aria-label="Search <?= esc(strtolower($plural), 'attr') ?>"></div>
+            <div class="filters-bar__search grow"><i class="bi bi-search" aria-hidden="true"></i><input class="form-control" type="search" name="q" value="<?= esc($q, 'attr') ?>" placeholder="Search <?= esc(admin_lower($plural), 'attr') ?>" aria-label="Search <?= esc(admin_lower($plural), 'attr') ?>"></div>
             <button class="btn btn-light" type="submit">Search</button>
             <?php if ($q !== ''): ?><a class="btn btn-link btn-sm text-secondary" href="<?= site_url($path) . $ctx ?>">Clear search</a><?php endif ?>
         </form>
     <?php endif ?>
 
     <?php if (! $rows): ?>
-        <div class="empty"><i class="bi bi-inbox"></i><?= $q !== '' ? 'Nothing matches your search.' : 'No ' . esc(strtolower($plural)) . ' yet.' . ($canCreate ? ' Use “Add ' . esc(strtolower($singular)) . '” to create one.' : '') ?></div>
+        <div class="empty"><i class="bi bi-inbox"></i><?= $q !== '' ? 'Nothing matches your search.' : 'No ' . esc(admin_lower($plural)) . ' yet.' . ($canCreate ? ' Use “Add ' . esc(admin_lower($singular)) . '” to create one.' : '') ?></div>
     <?php else: ?>
         <div class="table-scroll">
             <table class="a-table">
@@ -63,7 +63,7 @@ $label   = static fn ($col) => is_array($col) ? $col[0] : $col;
                             <?php if (! empty($publicUrl) && ! $muted): ?><a class="btn-icon" href="<?= site_url(preg_replace_callback('/\{(\w+)\}/', static fn ($m) => rawurlencode((string) ($row[$m[1]] ?? '')), $publicUrl)) ?>" target="_blank" rel="noopener" title="View on website" aria-label="View on website"><i class="bi bi-box-arrow-up-right"></i></a><?php endif ?>
                             <a class="btn-icon" href="<?= $edit ?>" title="Edit" aria-label="Edit"><i class="bi bi-pencil"></i></a>
                             <?php if ($canDelete): ?>
-                                <form class="d-inline" method="post" action="<?= site_url($path . '/' . $row['id'] . '/delete') . $ctx ?>" data-confirm="Delete this <?= esc(strtolower($singular), 'attr') ?>? This cannot be undone."><?= csrf_field() ?>
+                                <form class="d-inline" method="post" action="<?= site_url($path . '/' . $row['id'] . '/delete') . $ctx ?>" data-confirm="Delete this <?= esc(admin_lower($singular), 'attr') ?>? This cannot be undone."><?= csrf_field() ?>
                                     <button class="btn-icon danger" type="submit" title="Delete" aria-label="Delete"><i class="bi bi-trash"></i></button>
                                 </form>
                             <?php endif ?>

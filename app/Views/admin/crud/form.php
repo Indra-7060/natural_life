@@ -22,7 +22,7 @@ $heading   = $row && $nameField && trim((string) ($row[$nameField] ?? '')) !== '
             <h1><?= esc($heading) ?></h1>
             <?php if ($row && array_key_exists('is_active', $row)): ?><?= $row['is_active'] ? '<span class="badge-status badge-status--success">Active</span>' : '<span class="badge-status badge-status--secondary">Inactive</span>' ?><?php endif ?>
         </div>
-        <p class="a-sub"><?= $row ? 'Edit ' . esc(strtolower($singular)) . (! empty($row['updated_at']) ? ' · Last updated ' . date('j M Y, g:i a', strtotime((string) $row['updated_at'])) : '') : 'Fields marked * are required.' ?></p>
+        <p class="a-sub"><?= $row ? 'Edit ' . esc(admin_lower($singular)) . (! empty($row['updated_at']) ? ' · Last updated ' . date('j M Y, g:i a', strtotime((string) $row['updated_at'])) : '') : 'Fields marked * are required.' ?></p>
     </div>
     <?php if (! empty($publicLink)): ?><a class="btn btn-light" href="<?= esc($publicLink, 'attr') ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> View on website</a><?php endif ?>
 </div>
@@ -73,7 +73,7 @@ $heading   = $row && $nameField && trim((string) ($row[$nameField] ?? '')) !== '
         </div>
     </div>
     <div class="form-foot">
-        <button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> <?= $row ? 'Save changes' : 'Create ' . esc(strtolower($singular)) ?></button>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> <?= $row ? 'Save changes' : 'Create ' . esc(admin_lower($singular)) ?></button>
         <a class="btn btn-light" href="<?= site_url($path) . $ctx ?>">Cancel</a>
     </div>
 </form>

@@ -249,3 +249,11 @@ if (! function_exists('admin_can')) {
         return in_array('*', $perms, true) || in_array($module, $perms, true);
     }
 }
+
+if (! function_exists('admin_lower')) {
+    /** Lower-cases a label for use mid-sentence, keeping abbreviations: "FAQs" and "SEO" stay, "Team member" → "team member". */
+    function admin_lower(string $label): string
+    {
+        return preg_replace_callback('/\b[\p{L}]+\b/u', static fn ($m) => preg_match('/^\p{Lu}{2,}s?$/u', $m[0]) ? $m[0] : mb_strtolower($m[0]), $label);
+    }
+}

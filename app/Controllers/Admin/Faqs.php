@@ -41,11 +41,11 @@ class Faqs extends CrudController
     {
         $homeIds = array_column(model('FaqModel')->select('id')->where(['is_active' => 1, 'show_on_home' => 1])->orderBy('sort_order')->findAll(self::HOME_LIMIT), 'id');
         foreach ($rows as &$f) {
-            $f['answer_preview'] = plain((string) $f['answer'], 110);
+            $f['answer_preview'] = plain(preg_replace('/<[^>]+>/', ' ', (string) $f['answer']), 110);
             $f['where_label']    = match (true) {
                 ! $f['is_active']                     => 'Hidden',
-                in_array($f['id'], $homeIds)          => 'FAQ page · Home page',
-                (bool) $f['show_on_home']             => 'FAQ page (home page full)',
+                in_array($f['id'], $homeIds)          => 'FAQ + home page',
+                (bool) $f['show_on_home']             => 'FAQ page (home full)',
                 default                               => 'FAQ page',
             };
         }

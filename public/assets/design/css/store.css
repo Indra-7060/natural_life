@@ -75,3 +75,17 @@ main .empty-state { padding:clamp(1.25rem,3vw,2.5rem) 1rem; }
 .account-access .form-control { padding:.6rem .8rem; min-height:44px; }
 .account-access .auth__pane form > .small { margin-bottom:.85rem; }
 .account-access .auth__pane form > .small a { text-decoration:underline; text-underline-offset:3px; }
+
+/* Long-form CMS text inside design pages (Our Story chapters, Low GI Science, FAQ answers) */
+.story-chapter { align-items: start; }
+.story-chapter__head { position: sticky; top: calc(var(--header-h) + 2rem); }
+.story-prose { max-width: 68ch; }
+.story-prose--lead > p:first-child { font-size: var(--step-1); line-height: 1.55; }
+.story-prose blockquote { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.35; color: var(--forest); border-left: 2px solid var(--honey); padding: 0.2rem 0 0.2rem 1.2rem; }
+.on-dark .story-prose blockquote { color: var(--honey-soft); }
+.on-dark .prose a { color: inherit; }
+.science-step h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+.faq-answer > * + * { margin-top: 0.8em; }
+.faq-answer ul { list-style: disc; padding-left: 1.2rem; }
+.faq-answer ol { list-style: decimal; padding-left: 1.3rem; }
+@media (max-width: 1024px) { .story-chapter__head { position: static; } }

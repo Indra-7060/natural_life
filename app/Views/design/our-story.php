@@ -1,37 +1,59 @@
-
+<?php
+// Story content is edited in Admin → Pages → "Our Profile" (sections hero, story-1…, journey).
+[$storyPage, $story] = page_content('about-naturalife');
+$chapters = array_values(array_filter($story, static fn ($k) => str_starts_with((string) $k, 'story-'), ARRAY_FILTER_USE_KEY));
+$first    = array_shift($chapters);
+$hero     = $story['hero'] ?? null;
+$journey  = $story['journey'] ?? null;
+$words    = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+?>
     <section class="page-hero" data-hero>
       <div class="container">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Our Story</li></ol></nav>
         <p class="eyebrow" data-reveal>Our Story</p>
+        <?php if (! empty($hero['heading'])): ?>
+        <h1 data-split style="margin-top:1rem;max-width:22ch"><?= esc($hero['heading']) ?></h1>
+        <?php if (! empty($hero['body'])): ?><p class="lead" data-reveal><?= esc(plain($hero['body'])) ?></p><?php endif ?>
+        <?php else: ?>
         <h1 data-split style="margin-top:1rem">An innovation inspired by <em>a better tomorrow.</em></h1>
         <p class="lead" data-reveal>Sugarlif did not start in a boardroom. It started with a mother&#x27;s question about her son.</p>
-
+        <?php endif ?>
       </div>
     </section>
-    <section class="section" aria-labelledby="origin-title">
-      <div class="container split">
+    <?php if ($first): ?>
+    <section class="section" aria-labelledby="chapter-1-title">
+      <div class="container split" style="align-items:start">
         <div class="media media--portrait" data-img-reveal data-parallax="7"><img src="/assets/design/images/lifestyle/rustic-kitchen-1400.webp" srcset="/assets/design/images/lifestyle/rustic-kitchen-700.webp 700w, /assets/design/images/lifestyle/rustic-kitchen-1400.webp 1400w, /assets/design/images/lifestyle/rustic-kitchen-2000.webp 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="An elderly woman preparing food in a rustic kitchen" width="1000" height="1250" loading="lazy" decoding="async"></div>
         <div class="stack">
-          <p class="eyebrow" data-reveal>Where it began</p>
-          <h2 id="origin-title" data-split>A question worth <em>ten years.</em></h2>
-          <p class="intro__quote" data-reveal>Could sweets ever be part of her son's life again?</p>
-          <p data-reveal>That was what a mother asked Dr. C. K. Nandagopalan. Her young son had juvenile diabetes, and the foods other children took for granted had disappeared from his plate.</p>
-          <p data-reveal>Dr. Nandagopalan did not have an answer, so he went looking for one. Over the years that followed he travelled across South India, studied traditional food knowledge and lived with tribal communities to learn how they ate.</p>
-          <p data-reveal>What came out of that work was Low GI Sugar: real cane sugar with a lower glycemic index. Not a substitute and not a sweetener. Sugar, reconsidered.</p>
+          <p class="eyebrow" data-reveal>01 · Chapter One</p>
+          <h2 id="chapter-1-title" data-split><?= esc($first['heading']) ?></h2>
+          <div class="prose story-prose story-prose--lead" data-reveal><?= rich($first['body']) ?></div>
         </div>
       </div>
     </section>
-
+    <?php endif ?>
+    <?php foreach ($chapters as $i => $c): $no = $i + 2; ?>
+    <section class="section<?= $i % 2 === 0 ? ' bg-cream' : '' ?>" aria-labelledby="chapter-<?= $no ?>-title">
+      <div class="container split story-chapter">
+        <div class="stack story-chapter__head">
+          <p class="eyebrow" data-reveal><?= str_pad((string) $no, 2, '0', STR_PAD_LEFT) ?> · Chapter <?= $words[$no - 1] ?? $no ?></p>
+          <h2 id="chapter-<?= $no ?>-title" data-split><?= esc($c['heading']) ?></h2>
+        </div>
+        <div class="prose story-prose" data-reveal><?= rich($c['body']) ?></div>
+      </div>
+    </section>
+    <?php endforeach ?>
+    <?php if ($journey): ?>
     <section class="section bg-forest on-dark" aria-labelledby="journey-title">
-      <div class="container split">
-        <div class="stack" style="align-self:start;position:sticky;top:calc(var(--header-h) + 2rem)">
-          <p class="eyebrow" data-reveal>The journey</p>
-          <h2 id="journey-title" data-split>From one kitchen question <em>to a family range.</em></h2>
-          <p class="lead" data-reveal>The path from research to a product on the shelf took time, partners and patience.</p>
+      <div class="container split story-chapter">
+        <div class="stack story-chapter__head">
+          <?php if (! empty($journey['eyebrow'])): ?><p class="eyebrow" data-reveal><?= esc($journey['eyebrow']) ?></p><?php endif ?>
+          <h2 id="journey-title" data-split><?= esc($journey['heading']) ?></h2>
         </div>
-        <ol class="timeline"><li class="timeline__progress" aria-hidden="true"></li><li data-reveal><time>The question</time><h3>A mother asks for something sweet</h3><p>A mother whose young son had juvenile diabetes asked Dr. C. K. Nandagopalan whether sweets could ever be part of her son&#x27;s life again.</p></li><li data-reveal><time>The research</time><h3>Years of study across South India</h3><p>Dr. Nandagopalan travelled across South India, studied traditional food knowledge and spent time living with tribal communities to understand how they ate.</p></li><li data-reveal><time>2011</time><h3>The technology reaches the market</h3><p>The Low GI technology was first manufactured and marketed through a partnership, alongside joint testing and studies that ran until 2017.</p></li><li data-reveal><time>2015</time><h3>Sugarlif begins</h3><p>Dr. Nandagopalan&#x27;s team joined Natural Life Speciality to start the Sugarlif brand.</p></li><li data-reveal><time>2017</time><h3>One home for the technology</h3><p>The earlier partnership ended. The Low GI technology is now owned by Natural Life Speciality Pvt. Ltd.</p></li><li data-reveal><time>Today</time><h3>A growing Low GI kitchen</h3><p>Sugar, jaggery, whole wheat atta, honey and traditional sweets, made at a dedicated facility in Maharashtra.</p></li></ol>
+        <div class="prose story-prose" data-reveal><?= rich($journey['body']) ?></div>
       </div>
     </section>
+    <?php endif ?>
 
     <section class="section" aria-labelledby="belief-title">
       <div class="container split split--wide-left">

@@ -118,6 +118,27 @@ if (! function_exists('section_items')) {
     }
 }
 
+if (! function_exists('page_content')) {
+    /**
+     * A published CMS page and its active sections keyed by section_key, for design views
+     * that are not rendered through Page::show (e.g. /our-story shows the About page story).
+     *
+     * @return array{0: ?array, 1: array<string, array>}
+     */
+    function page_content(string $slug): array
+    {
+        $page = model('PageModel')->where(['slug' => $slug, 'is_published' => 1])->first();
+        $s    = [];
+        if ($page) {
+            foreach (model('PageSectionModel')->where(['page_id' => $page['id'], 'is_active' => 1])->orderBy('sort_order')->findAll() as $row) {
+                $s[$row['section_key']] = $row;
+            }
+        }
+
+        return [$page, $s];
+    }
+}
+
 if (! function_exists('site_menu')) {
     /** Returns a navigation menu as a tree: each top-level item carries a `children` list. */
     function site_menu(string $location): array

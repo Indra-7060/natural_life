@@ -26,19 +26,32 @@
           <p class="form-msg" role="status" aria-live="polite"></p>
         </div>
         <div class="stack-lg">
+          <?php
+          // Edited in Admin → Settings → Contact details / Marketplaces.
+          $phone   = setting('contact_phone');
+          $email   = setting('contact_email_primary');
+          $sales   = setting('contact_email_sales');
+          $address = implode(', ', array_filter([setting('address_line1'), trim(setting('address_city') . ' ' . setting('address_postcode')), setting('address_state')]));
+          $markets = array_filter(['Amazon' => setting('marketplace_amazon'), 'Flipkart' => setting('marketplace_flipkart'), 'JioMart' => setting('marketplace_jiomart'), '1mg' => setting('marketplace_1mg')]);
+          $bulk    = plain($page['body'] ?? '') ?: setting('bulk_order_note');
+          ?>
           <dl class="contact-card" data-reveal>
-            <div><dt>Call</dt><dd><a href="tel:+918007291595">+91 800 729 1595</a></dd></div>
-            <div><dt>Visit</dt><dd>F-7, Sacred World Mall, Wanwadi, Pune 411040, Maharashtra</dd></div>
-            <div><dt>Company</dt><dd>Natural Life Speciality Pvt. Ltd.</dd></div>
+            <?php if ($phone): ?><div><dt>Call</dt><dd><a href="tel:<?= esc(preg_replace('/[^0-9+]/', '', $phone), 'attr') ?>"><?= esc($phone) ?></a><?php if (setting('contact_whatsapp')): ?> · <a href="https://wa.me/<?= esc(preg_replace('/\D/', '', setting('contact_whatsapp')), 'attr') ?>" target="_blank" rel="noopener">WhatsApp</a><?php endif ?></dd></div><?php endif ?>
+            <?php if ($email): ?><div><dt>Email</dt><dd><a href="mailto:<?= esc($email, 'attr') ?>"><?= esc($email) ?></a><?php if ($sales && $sales !== $email): ?><br><a href="mailto:<?= esc($sales, 'attr') ?>"><?= esc($sales) ?></a><?php endif ?></dd></div><?php endif ?>
+            <?php if ($address): ?><div><dt>Visit</dt><dd><?= esc($address) ?></dd></div><?php endif ?>
+            <div><dt>Company</dt><dd><?= esc(setting('company_name', 'Natural Life Speciality Pvt. Ltd.')) ?></dd></div>
           </dl>
+          <?php if ($bulk): ?><p class="note" data-reveal><?= esc($bulk) ?></p><?php endif ?>
+          <?php if ($markets): ?>
           <div class="where" data-reveal><span class="muted" style="font-size:.85rem">Also on</span>
-            <a href="https://www.amazon.in/s?k=sugarlif" rel="noopener" target="_blank">Amazon</a><a href="https://www.flipkart.com/search?q=sugarlif" rel="noopener" target="_blank">Flipkart</a><a href="https://www.jiomart.com/search/sugarlif" rel="noopener" target="_blank">JioMart</a><a href="https://www.1mg.com/search/all?name=sugarlif" rel="noopener" target="_blank">1mg</a>
+            <?php foreach ($markets as $name => $url): ?><a href="<?= esc($url, 'attr') ?>" rel="noopener" target="_blank"><?= esc($name) ?></a><?php endforeach ?>
           </div>
+          <?php endif ?>
         </div>
       </div>
     </section>
     <section class="section section--tight" aria-label="Map">
-      <div class="container"><iframe class="map-frame" title="Map showing Sacred World Mall, Wanwadi, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sacred+World+Mall,+Wanwadi,+Pune+411040&amp;output=embed"></iframe></div>
+      <div class="container"><?php $mapQ = setting('address_line1') . ', ' . setting('address_city') . ' ' . setting('address_postcode'); ?><iframe class="map-frame" title="Map showing <?= esc($mapQ, 'attr') ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=<?= esc(rawurlencode($mapQ), 'attr') ?>&amp;output=embed"></iframe></div>
     </section>
     <section class="section section--tight" aria-labelledby="newsletter-title">
       <div class="container">

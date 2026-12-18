@@ -17,7 +17,7 @@
           <p data-reveal>Our range covers Low GI sugar, jaggery and whole wheat atta, along with forest honey and traditional sweets. Each one is meant to slot into the kitchen you already have.</p>
           <div class="stat-row" style="margin-top:2.5rem" data-stagger>
             <div class="stat"><strong>2015</strong><span>The year the Sugarlif brand began</span></div>
-            <div class="stat"><strong>7</strong><span>Products in the current range</span></div>
+            <div class="stat"><strong><?= count($catalogue ?? []) ?: 7 ?></strong><span>Products in the current range</span></div>
             <div class="stat"><strong>1:1</strong><span>Swap for regular sugar in any recipe</span></div>
           </div>
         </div>
@@ -40,9 +40,26 @@
     <section class="section" aria-labelledby="team-title">
       <div class="container">
         <div class="section-head"><div><p class="eyebrow" data-reveal>Leadership</p><h2 id="team-title" data-split>The people behind Sugarlif</h2></div></div>
-        <ul class="team-grid" data-stagger><li class="team-card"><div class="media"><img src="/uploads/media/original/team/malik-a-mulla.png" alt="Malik A Mulla" width="400" height="500" loading="lazy"></div><strong>Malik A Mulla</strong><span>Chairman</span></li><li class="team-card"><div class="media"><img src="/uploads/media/original/team/ajay-k-george.png" alt="Ajay K George" width="400" height="500" loading="lazy"></div><strong>Ajay K George</strong><span>CEO</span></li><li class="team-card"><div class="media"><img src="/uploads/media/original/team/dr-c-k-nandgopalan.png" alt="Dr. C. K. Nandgopalan" width="400" height="500" loading="lazy"></div><strong>Dr. C. K. Nandgopalan</strong><span>Director, Research &amp; Development</span></li><li class="team-card"><div class="media"><img src="/uploads/media/original/team/vikas-d-dangat.png" alt="Vikas D. Dangat" width="400" height="500" loading="lazy"></div><strong>Vikas D. Dangat</strong><span></span></li><li class="team-card"><div class="media"><img src="/uploads/media/original/team/sureddy-venkat-reddy.png" alt="Sureddy V. Reddy" width="400" height="500" loading="lazy"></div><strong>Sureddy V. Reddy</strong><span></span></li></ul>
+        <ul class="team-grid" data-stagger><?php foreach ($members ?? [] as $m): ?><li class="team-card"><div class="media"><img src="<?= esc(media_url($m['image'], 'md'), 'attr') ?>" alt="<?= esc($m['name'], 'attr') ?>" width="400" height="500" loading="lazy"></div><strong><?= esc($m['name']) ?></strong><?php if (! empty($m['designation'])): ?><span><?= esc($m['designation']) ?></span><?php endif ?></li><?php endforeach ?></ul>
       </div>
     </section>
+
+    <?php $usps = $s['usps'] ?? null; if ($usps && section_items($usps)): ?>
+    <section class="section bg-forest on-dark" aria-labelledby="usps-title">
+      <div class="container">
+        <div class="section-head"><div><?php if (! empty($usps['eyebrow'])): ?><p class="eyebrow" data-reveal><?= esc($usps['eyebrow']) ?></p><?php endif ?><h2 id="usps-title" data-split><?= esc($usps['heading']) ?></h2></div><?php if (! empty($usps['body'])): ?><div class="lead" data-reveal><?= rich($usps['body']) ?></div><?php endif ?></div>
+        <ol class="science-steps" data-stagger style="margin-top:0"><?php foreach (section_items($usps) as $item): ?><li class="science-step"><?php if (! empty($item['title'])): ?><h3><?= esc($item['title']) ?></h3><?php endif ?><p><?= esc($item['text'] ?? '') ?></p></li><?php endforeach ?></ol>
+      </div>
+    </section>
+    <?php endif ?>
+    <?php if (! empty($certs)): ?>
+    <section class="section section--tight" aria-labelledby="certs-title">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow" data-reveal>Independent validation</p><h2 id="certs-title" data-split>Certified and <em>tested.</em></h2></div><a class="link-arrow" href="/certification" data-reveal>About our certifications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="stat-row" data-stagger><?php foreach ($certs as $c): ?><div class="stat"><strong style="font-size:var(--step-1)"><?= esc($c['name']) ?></strong><span><?= esc($c['issuer_location'] ?? '') ?></span></div><?php endforeach ?></div>
+      </div>
+    </section>
+    <?php endif ?>
 
     <section class="section section--tight">
       <div class="container"><div class="cta-band on-dark" data-reveal><div class="stack"><h2 style="font-size:var(--step-3)">Read the story behind the science.</h2><p class="lead">How one question led to years of research.</p></div><a class="btn btn--light" href="/our-story">Our story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>

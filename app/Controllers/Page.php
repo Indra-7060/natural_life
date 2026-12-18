@@ -46,8 +46,10 @@ class Page extends BaseController
                 $data['members'] = model('TeamMemberModel')->where('is_active', 1)->orderBy('sort_order')->findAll();
                 break;
 
-            case 'certifications':
             case 'about':
+                $data['members'] = model('TeamMemberModel')->where('is_active', 1)->orderBy('sort_order')->findAll();
+                // no break: the About page also lists certifications
+            case 'certifications':
                 $data['certs'] = model('CertificationModel')->where('is_active', 1)->orderBy('sort_order')->findAll();
                 break;
 

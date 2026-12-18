@@ -30,14 +30,25 @@ class Products extends AdminController
         if (in_array($stock, ['in_stock', 'out_of_stock'], true)) {
             $model->where('products.stock_status', $stock);
         }
+        $show = (string) $this->request->getGet('show');
+        if ($show === 'visible' || $show === 'hidden') {
+            $model->where('products.is_visible', $show === 'visible' ? 1 : 0);
+        }
+        $rows = $model->orderBy('products.sort_order')->orderBy('products.id', 'DESC')->paginate(20, 'admin');
+
+        // Totals for the tabs above the table (all products, ignoring the other filters).
+        $counts = db_connect()->table('products')->select('COUNT(*) AS all_n, COALESCE(SUM(is_visible = 1), 0) AS visible, COALESCE(SUM(is_visible = 0), 0) AS hidden, COALESCE(SUM(stock_status = "out_of_stock"), 0) AS out_of_stock', false)
+            ->where('deleted_at', null)->get()->getRowArray();
 
         return $this->render('admin/products/index', [
             'title'       => 'Products',
             'breadcrumbs' => [['Catalogue', null], ['Products', null]],
-            'rows'        => $model->orderBy('products.sort_order')->orderBy('products.id', 'DESC')->paginate(20, 'admin'),
+            'rows'        => $rows,
             'pager'       => $model->pager,
+            'total'       => $model->pager->getTotal('admin'),
+            'counts'      => array_map('intval', $counts),
             'categories'  => model('ProductCategoryModel')->orderBy('sort_order')->findAll(),
-            'q'           => $q, 'cat' => $cat, 'stock' => $stock,
+            'q'           => $q, 'cat' => $cat, 'stock' => $stock, 'show' => $show,
         ]);
     }
 

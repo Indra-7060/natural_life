@@ -32,8 +32,21 @@ $aRow = static function ($i, array $r = []) {
 };
 ?>
 <div class="a-head">
-    <h1><?= $p ? esc($p['name']) : 'Add product' ?></h1>
-    <?php if ($p): ?><a class="btn btn-light" href="<?= site_url('product/' . $p['slug']) ?>" target="_blank" rel="noopener"><i class="bi bi-eye"></i> View on website</a><?php endif ?>
+    <div>
+        <a class="a-back" href="<?= site_url('admin/products') ?>"><i class="bi bi-arrow-left"></i> Products</a>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
+            <h1><?= $p ? esc($p['name']) : 'Add product' ?></h1>
+            <?php if ($p): ?>
+                <?= $p['is_visible'] ? '<span class="badge-status badge-status--success">In the shop</span>' : '<span class="badge-status badge-status--secondary">Hidden</span>' ?>
+                <?= status_badge($p['stock_status']) ?>
+            <?php endif ?>
+        </div>
+        <p class="a-sub"><?= $p ? (count($p['images'] ?? []) . ' image' . (count($p['images'] ?? []) === 1 ? '' : 's') . ($p['updated_at'] ? ' · Last updated ' . date('j M Y, g:i a', strtotime((string) $p['updated_at'])) : '')) : 'Fill in the details, save, then add images.' ?></p>
+    </div>
+    <?php if ($p): ?><div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-light" href="#gallery"><i class="bi bi-images"></i> Images</a>
+        <a class="btn btn-light" href="<?= site_url('product/' . $p['slug']) ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> View on website</a>
+    </div><?php endif ?>
 </div>
 
 <form method="post" action="<?= site_url('admin/products' . ($p ? '/' . $p['id'] : '')) ?>" data-guard novalidate>
@@ -119,9 +132,9 @@ $aRow = static function ($i, array $r = []) {
                     <p class="form-text mb-0 mt-2">When tracking is on, quantities fall as paid orders come in and the product switches to “Out of stock” at zero. When off, availability is set by hand.</p>
                 </div>
             </div>
-            <div class="panel"><div class="panel__body d-grid gap-2">
-                <button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-check-lg"></i> Save product</button>
-                <a class="btn btn-light" href="<?= site_url('admin/products') ?>">Back to products</a>
+            <div class="panel form-side-sticky"><div class="panel__body d-grid gap-2">
+                <button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-check-lg"></i> <?= $p ? 'Save changes' : 'Create product' ?></button>
+                <a class="btn btn-light" href="<?= site_url('admin/products') ?>">Cancel</a>
             </div></div>
         </div>
     </div>

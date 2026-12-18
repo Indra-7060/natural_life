@@ -267,6 +267,9 @@ a.kpi:hover { border-color: #c2c9da; color: inherit; }
   .stat-strip > div:nth-child(3) { border-left: 0; }
   .stat-strip > div:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
 }
+.a-table tr.is-muted .thumb { opacity: .45; }
+.a-table tr.is-muted .order-no { color: var(--muted); }
+.form-side-sticky { position: sticky; top: 78px; }
 @media print {
   .a-side, .a-top, .a-crumbs, .d-print-none, .a-flash { display: none !important; }
   .a-shell { display: block; } .a-content { padding: 0; max-width: none; }

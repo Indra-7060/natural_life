@@ -43,7 +43,7 @@ $date = static fn ($d) => $d ? date('j M Y', strtotime((string) $d)) : '—';
         <tbody><?php foreach ($rows as $r): $edit = site_url('admin/pages/' . $r['id'] . '/edit'); $seo = trim((string) $r['meta_title']) !== '' && trim((string) $r['meta_description']) !== ''; ?><tr class="is-link<?= $r['is_published'] ? '' : ' is-muted' ?>" data-href="<?= $edit ?>">
             <td><a class="order-no" href="<?= $edit ?>"><?= esc($r['title']) ?></a><small class="d-block text-secondary">/<?= esc($r['slug']) ?></small></td>
             <td class="text-secondary"><?= esc($templates[$r['template']] ?? ucfirst($r['template'])) ?></td>
-            <td><?php if ($r['section_count']): ?><?= (int) $r['shown_count'] ?> of <?= (int) $r['section_count'] ?> shown<?php else: ?><span class="text-secondary">Text only</span><?php endif ?></td>
+            <td><?php if ($r['section_count']): ?><?= (int) $r['shown_count'] ?> of <?= (int) $r['section_count'] ?> shown<?php else: ?><span class="text-secondary">No sections</span><?php endif ?></td>
             <td><?= $seo ? '<span class="badge-status badge-status--success">Set</span>' : '<span class="badge-status badge-status--warning">Missing</span>' ?></td>
             <td class="text-secondary text-nowrap"><?= $date($r['updated_at']) ?></td>
             <td><?= $r['is_published'] ? '<span class="badge-status badge-status--success">Published</span>' : '<span class="badge-status badge-status--secondary">Draft</span>' ?></td>

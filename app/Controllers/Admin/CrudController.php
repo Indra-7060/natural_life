@@ -31,6 +31,10 @@ abstract class CrudController extends AdminController
     protected bool $canDelete   = true;
     protected string $intro     = '';
     protected string $mediaFolder = 'general';
+    /** Optional second line under the main list column: [field, prefix], e.g. ['slug', '/product-category/']. */
+    protected array $listSub    = [];
+    /** Optional public page for a row, with {field} placeholders, e.g. 'product-category/{slug}'. */
+    protected string $publicUrl = '';
 
     protected function model(): Model
     {
@@ -101,6 +105,9 @@ abstract class CrudController extends AdminController
             'canDelete'   => $this->canDelete,
             'intro'       => $this->intro,
             'context'     => $this->contextQuery(),
+            'total'       => $model->pager->getTotal('admin'),
+            'listSub'     => $this->listSub,
+            'publicUrl'   => $this->publicUrl,
         ]);
     }
 
@@ -125,7 +132,20 @@ abstract class CrudController extends AdminController
             'singular'    => $this->singular,
             'mediaFolder' => $this->mediaFolder,
             'context'     => $this->contextQuery(),
+            'plural'      => $this->plural,
+            'publicLink'  => $row ? $this->publicLink($row) : null,
         ]);
+    }
+
+    /** The row's page on the website, if this module has one and the row is visible. */
+    protected function publicLink(array $row): ?string
+    {
+        if ($this->publicUrl === '' || (array_key_exists('is_active', $row) && ! $row['is_active'])) {
+            return null;
+        }
+        $path = preg_replace_callback('/\{(\w+)\}/', static fn ($m) => rawurlencode((string) ($row[$m[1]] ?? '')), $this->publicUrl);
+
+        return site_url($path);
     }
 
     public function store()

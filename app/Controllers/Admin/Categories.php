@@ -14,7 +14,10 @@ class Categories extends CrudController
     protected string $orderDir    = 'ASC';
     protected string $mediaFolder = 'products';
     protected array $searchable   = ['name'];
-    protected array $columns      = ['image' => ['Image', 'image'], 'name' => 'Name', 'slug' => 'URL slug', 'sort_order' => 'Order', 'is_active' => ['Visible', 'toggle']];
+    protected array $columns      = ['image' => ['', 'image'], 'name' => 'Category', 'product_count' => ['Products', 'number'], 'sort_order' => ['Order', 'number'], 'is_active' => ['On website', 'toggle']];
+    protected array $listSub      = ['slug', '/product-category/'];
+    protected string $publicUrl   = 'product-category/{slug}';
+    protected string $intro       = 'Categories group products in the shop. Lower display order numbers appear first.';
     protected array $fields       = [
         'name'             => ['label' => 'Name', 'type' => 'text', 'rules' => 'required|max_length[120]', 'col' => 6],
         'slug'             => ['label' => 'URL slug', 'type' => 'slug', 'from' => 'name', 'rules' => 'permit_empty|max_length[140]|is_unique[product_categories.slug,id,{id}]', 'col' => 6, 'help' => 'Leave blank to create it from the name. Used in /product-category/your-slug.'],
@@ -25,6 +28,11 @@ class Categories extends CrudController
         'meta_title'       => ['label' => 'SEO title', 'type' => 'text', 'rules' => 'permit_empty|max_length[190]', 'section' => 'Search engines'],
         'meta_description' => ['label' => 'SEO description', 'type' => 'textarea', 'rules' => 'permit_empty|max_length[320]'],
     ];
+
+    protected function listQuery(\CodeIgniter\Model $model): void
+    {
+        $model->select('product_categories.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = product_categories.id AND p.deleted_at IS NULL) AS product_count', false);
+    }
 
     protected function blockDelete(array $row): ?string
     {

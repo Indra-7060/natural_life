@@ -10,8 +10,23 @@ $val    = static function (string $name, array $f) use ($row) {
     return $f['default'] ?? '';
 };
 ?>
-<div class="a-head"><h1><?= esc($title) ?></h1></div>
-<form class="panel" method="post" action="<?= $action ?>" enctype="multipart/form-data" data-guard novalidate>
+<?php
+// Title: the record's own name when editing (first text field), otherwise "Add …".
+$nameField = array_key_first(array_filter($fields, static fn ($f) => in_array($f['type'] ?? 'text', ['text', 'email'], true)));
+$heading   = $row && $nameField && trim((string) ($row[$nameField] ?? '')) !== '' ? plain((string) $row[$nameField], 80) : $title;
+?>
+<div class="a-head">
+    <div>
+        <a class="a-back" href="<?= site_url($path) . $ctx ?>"><i class="bi bi-arrow-left"></i> <?= esc($plural ?? 'Back') ?></a>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
+            <h1><?= esc($heading) ?></h1>
+            <?php if ($row && array_key_exists('is_active', $row)): ?><?= $row['is_active'] ? '<span class="badge-status badge-status--success">Active</span>' : '<span class="badge-status badge-status--secondary">Inactive</span>' ?><?php endif ?>
+        </div>
+        <p class="a-sub"><?= $row ? 'Edit ' . esc(strtolower($singular)) . (! empty($row['updated_at']) ? ' · Last updated ' . date('j M Y, g:i a', strtotime((string) $row['updated_at'])) : '') : 'Fields marked * are required.' ?></p>
+    </div>
+    <?php if (! empty($publicLink)): ?><a class="btn btn-light" href="<?= esc($publicLink, 'attr') ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> View on website</a><?php endif ?>
+</div>
+<form class="panel crud-form" method="post" action="<?= $action ?>" enctype="multipart/form-data" data-guard novalidate>
     <?= csrf_field() ?>
     <?php if ($ctx): parse_str(ltrim($ctx, '?'), $ctxParams); if (isset($ctxParams['menu'])): ?><input type="hidden" name="menu_id" value="<?= (int) $ctxParams['menu'] ?>"><?php endif; endif ?>
     <div class="panel__body">
@@ -58,7 +73,7 @@ $val    = static function (string $name, array $f) use ($row) {
         </div>
     </div>
     <div class="form-foot">
-        <button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> Save <?= esc(strtolower($singular)) ?></button>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> <?= $row ? 'Save changes' : 'Create ' . esc(strtolower($singular)) ?></button>
         <a class="btn btn-light" href="<?= site_url($path) . $ctx ?>">Cancel</a>
     </div>
 </form>

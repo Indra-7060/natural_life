@@ -10,7 +10,7 @@
     </section>
     <section class="section" aria-labelledby="origin-title">
       <div class="container split">
-        <div class="media media--portrait" data-img-reveal data-parallax="7"><img src="https://images.unsplash.com/photo-1768729340146-263a6a349b73?auto=format&amp;fit=crop&amp;w=1400&amp;q=75" srcset="https://images.unsplash.com/photo-1768729340146-263a6a349b73?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1768729340146-263a6a349b73?auto=format&amp;fit=crop&amp;w=1400&amp;q=75 1400w, https://images.unsplash.com/photo-1768729340146-263a6a349b73?auto=format&amp;fit=crop&amp;w=2000&amp;q=75 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="An elderly woman preparing food in a rustic kitchen" width="1000" height="1250" loading="lazy" decoding="async"></div>
+        <div class="media media--portrait" data-img-reveal data-parallax="7"><img src="/assets/design/images/lifestyle/rustic-kitchen-1400.webp" srcset="/assets/design/images/lifestyle/rustic-kitchen-700.webp 700w, /assets/design/images/lifestyle/rustic-kitchen-1400.webp 1400w, /assets/design/images/lifestyle/rustic-kitchen-2000.webp 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="An elderly woman preparing food in a rustic kitchen" width="1000" height="1250" loading="lazy" decoding="async"></div>
         <div class="stack">
           <p class="eyebrow" data-reveal>Where it began</p>
           <h2 id="origin-title" data-split>A question worth <em>ten years.</em></h2>
@@ -42,7 +42,7 @@
           <p data-reveal>So we do not ask anyone to cook differently. We work on the staples themselves and leave the recipes, and the memories attached to them, exactly as they are.</p>
           <div class="btn-row" data-reveal><a class="btn" href="/shop">Explore the range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="/about-naturalife">About the company</a></div>
         </div>
-        <div class="media media--landscape" data-img-reveal><img src="https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&amp;fit=crop&amp;w=1400&amp;q=75" srcset="https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&amp;fit=crop&amp;w=1400&amp;q=75 1400w, https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&amp;fit=crop&amp;w=2000&amp;q=75 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Indian meal served on a platter" width="1200" height="900" loading="lazy" decoding="async"></div>
+        <div class="media media--landscape" data-img-reveal><img src="/assets/design/images/food/indian-meal-platter-1400.webp" srcset="/assets/design/images/food/indian-meal-platter-700.webp 700w, /assets/design/images/food/indian-meal-platter-1400.webp 1400w, /assets/design/images/food/indian-meal-platter-2000.webp 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Indian meal served on a platter" width="1200" height="900" loading="lazy" decoding="async"></div>
       </div>
     </section>
     <section class="section section--tight" aria-labelledby="newsletter-title">

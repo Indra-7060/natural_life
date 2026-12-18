@@ -10,51 +10,51 @@
     },
     {
       "url": "https://images.unsplash.com/photo-1714842981153-ffeaf74e7a1a?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/bowl-of-flour.jpg"
+      "path": "assets/design/images/food/bowl-of-flour-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1731082300550-8093311708ef?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/flour-on-table.jpg"
+      "path": "assets/design/images/food/flour-on-table-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1613548058193-1cd24c1bebcf?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/honey-dipper.jpg"
+      "path": "assets/design/images/food/honey-dipper-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/indian-meal-platter.jpg"
+      "path": "assets/design/images/food/indian-meal-platter-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1742281257687-092746ad6021?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/indian-thali.jpg"
+      "path": "assets/design/images/food/indian-thali-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/indian-thalis.jpg"
+      "path": "assets/design/images/food/indian-thalis-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1778448806852-db6a837fa98f?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/jalebi.jpg"
+      "path": "assets/design/images/food/jalebi-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1761483281417-778013dc0177?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/pouring-chai.jpg"
+      "path": "assets/design/images/food/pouring-chai-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1576846806147-8065a16f89b0?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/roti.jpg"
+      "path": "assets/design/images/food/roti-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/food/wheat-field.jpg"
+      "path": "assets/design/images/food/wheat-field-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/lifestyle/grinding-spices.jpg"
+      "path": "assets/design/images/lifestyle/grinding-spices-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1768729340146-263a6a349b73?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/lifestyle/rustic-kitchen.jpg"
+      "path": "assets/design/images/lifestyle/rustic-kitchen-1400.webp"
     },
     {
       "url": "https://natural-life.in/wp-content/uploads/2024/07/Ajay-K-George.png",
@@ -78,7 +78,7 @@
     },
     {
       "url": "https://images.unsplash.com/photo-1643474003664-42ad6632c039?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/lifestyle/woman-cooking.jpg"
+      "path": "assets/design/images/lifestyle/woman-cooking-1400.webp"
     },
     {
       "url": "https://natural-life.in/wp-content/uploads/2023/07/cropped-sugarlife-logo-1-270x270.jpg",
@@ -174,15 +174,15 @@
     },
     {
       "url": "https://images.unsplash.com/photo-1619581073186-5b4ae1b0caad?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/recipes/clay-cups.jpg"
+      "path": "assets/design/images/recipes/clay-cups-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1780907084884-ded9fddbb474?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/recipes/flatbread-on-griddle.jpg"
+      "path": "assets/design/images/recipes/flatbread-on-griddle-1400.webp"
     },
     {
       "url": "https://images.unsplash.com/photo-1788238025855-55581a2ed354?auto=format&fit=crop&w=1400&q=75",
-      "path": "assets/images/recipes/jaggery-pieces.jpg"
+      "path": "assets/design/images/recipes/jaggery-pieces-1400.webp"
     }
   ],
   "vendor": [

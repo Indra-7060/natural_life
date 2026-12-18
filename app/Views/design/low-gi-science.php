@@ -25,7 +25,7 @@
             <tr><th scope="row">High GI</th><td>70 and above. Faster, sharper rise.</td></tr>
           </tbody></table>
         </div>
-        <div class="media media--portrait" data-img-reveal data-parallax="7"><img src="https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&amp;fit=crop&amp;w=1400&amp;q=75" srcset="https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&amp;fit=crop&amp;w=1400&amp;q=75 1400w, https://images.unsplash.com/photo-1691482995300-b57fef9fa0ac?auto=format&amp;fit=crop&amp;w=2000&amp;q=75 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Close-up of a field of wheat" width="1000" height="1250" loading="lazy" decoding="async"></div>
+        <div class="media media--portrait" data-img-reveal data-parallax="7"><img src="/assets/design/images/food/wheat-field-1400.webp" srcset="/assets/design/images/food/wheat-field-700.webp 700w, /assets/design/images/food/wheat-field-1400.webp 1400w, /assets/design/images/food/wheat-field-2000.webp 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Close-up of a field of wheat" width="1000" height="1250" loading="lazy" decoding="async"></div>
       </div>
     </section>
 
@@ -66,7 +66,7 @@
     <section class="section bg-cream" aria-labelledby="innovation-title">
       <div class="container split">
         <div class="intro__media">
-          <div class="media media--portrait" data-img-reveal><img src="https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&amp;fit=crop&amp;w=1400&amp;q=75" srcset="https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&amp;fit=crop&amp;w=1400&amp;q=75 1400w, https://images.unsplash.com/photo-1768729340731-85e386e62529?auto=format&amp;fit=crop&amp;w=2000&amp;q=75 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Hands grinding spices in a mortar and pestle" width="900" height="1125" loading="lazy" decoding="async"></div>
+          <div class="media media--portrait" data-img-reveal><img src="/assets/design/images/lifestyle/grinding-spices-1400.webp" srcset="/assets/design/images/lifestyle/grinding-spices-700.webp 700w, /assets/design/images/lifestyle/grinding-spices-1400.webp 1400w, /assets/design/images/lifestyle/grinding-spices-2000.webp 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Hands grinding spices in a mortar and pestle" width="900" height="1125" loading="lazy" decoding="async"></div>
           <div class="media media--square" data-img-reveal style="background:var(--paper)"><img src="/uploads/media/original/products/sugar.png" alt="Sugarlif Low GI Sugar pack" width="600" height="600" loading="lazy" style="object-fit:contain;padding:1rem"></div>
         </div>
         <div class="stack">

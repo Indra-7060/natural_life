@@ -36,11 +36,30 @@ class Orders extends AdminController
             $model->where('created_at <=', $to . ' 23:59:59');
         }
 
+        $rows = $model->orderBy('id', 'DESC')->paginate(20, 'admin');
+
+        // Items per order on this page, for the "2 items" line under each order number.
+        $itemCounts = [];
+        if ($rows) {
+            foreach (db_connect()->table('order_items')->select('order_id, SUM(quantity) AS qty')->whereIn('order_id', array_column($rows, 'id'))->groupBy('order_id')->get()->getResultArray() as $r) {
+                $itemCounts[(int) $r['order_id']] = (int) $r['qty'];
+            }
+        }
+
+        // Totals per status for the tabs above the table (all orders, ignoring the other filters).
+        $statusCounts = [];
+        foreach (db_connect()->table('orders')->select('status, COUNT(*) AS n')->groupBy('status')->get()->getResultArray() as $r) {
+            $statusCounts[$r['status']] = (int) $r['n'];
+        }
+
         return $this->render('admin/orders/index', [
-            'title'       => 'Orders',
-            'breadcrumbs' => [['Sales', null], ['Orders', null]],
-            'rows'        => $model->orderBy('id', 'DESC')->paginate(20, 'admin'),
-            'pager'       => $model->pager,
+            'title'        => 'Orders',
+            'breadcrumbs'  => [['Sales', null], ['Orders', null]],
+            'rows'         => $rows,
+            'pager'        => $model->pager,
+            'itemCounts'   => $itemCounts,
+            'statusCounts' => $statusCounts,
+            'total'        => $model->pager->getTotal('admin'),
             'q'           => $q, 'status' => $status, 'payment' => $payment, 'from' => $from, 'to' => $to,
         ]);
     }

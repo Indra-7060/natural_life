@@ -226,9 +226,43 @@ a.kpi:hover { border-color: #c2c9da; color: inherit; }
 .login__form { display: grid; place-items: center; padding: 32px; background: var(--bg); }
 .login__form > div { width: 100%; max-width: 420px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 36px); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
 
+/* Orders ------------------------------------------------------------------ */
+.a-sub { color: var(--muted); margin: 4px 0 0; font-size: .875rem; }
+.a-back { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); text-decoration: none; }
+.a-back:hover { color: var(--navy); }
+.a-tabs { margin-bottom: 16px; }
+.a-tabs a { display: inline-flex; align-items: center; gap: 6px; }
+.tab-count { font-size: .72rem; font-weight: 600; color: var(--muted); background: #eef1f6; border-radius: 999px; padding: 0 7px; line-height: 1.6; }
+.a-tabs .is-active .tab-count { background: var(--navy); color: #fff; }
+.filters-bar__search { position: relative; }
+.filters-bar__search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.filters-bar__search .form-control { width: 100%; padding-left: 34px; }
+.date-range { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .85rem; }
+.date-range .form-control { min-width: 0; width: 150px; }
+.a-table tr.is-link { cursor: pointer; }
+.a-table .order-no { font-weight: 600; color: var(--navy); text-decoration: none; }
+.a-table tr.is-link:hover .order-no { text-decoration: underline; }
+.a-table--orders td { padding-top: 12px; padding-bottom: 12px; }
+.table-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 4px 20px; border-top: 1px solid var(--line-soft); }
+.table-foot .pager { border-top: 0; padding: 10px 0; }
+.totals { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; margin: 0; padding: 16px 20px; border-top: 1px solid var(--line-soft); max-width: 420px; margin-left: auto; }
+.totals dt { font-weight: 400; color: var(--ink); }
+.totals dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.totals .totals__grand { font-weight: 700; font-size: 1.05rem; padding-top: 10px; border-top: 1px solid var(--line); }
+.side-label { font-family: var(--font-body); font-size: .78rem; font-weight: 600; color: var(--muted); margin: 0 0 4px; letter-spacing: 0; }
+.panel address { line-height: 1.55; }
+.panel hr { border-color: var(--line); opacity: 1; margin: 16px 0; }
+.disclosure summary { font-weight: 600; color: var(--navy); cursor: pointer; }
+@media print {
+  .a-side, .a-top, .a-crumbs, .d-print-none, .a-flash { display: none !important; }
+  .a-shell { display: block; } .a-content { padding: 0; max-width: none; }
+  .panel { box-shadow: none; break-inside: avoid; }
+  body { background: #fff; }
+}
+
 /* 10. Small screens ------------------------------------------------------- */
 @media (max-width: 1199.98px) { .dash-grid { grid-template-columns: minmax(0, 1fr); } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 479.98px) { .kpis { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 479.98px) { .kpis { gap: 10px; } .kpi { padding: 12px 14px; } .kpi i { display: none; } .kpi b { font-size: 1.2rem; } }
 @media (max-width: 991.98px) {
   .a-shell { grid-template-columns: minmax(0, 1fr); }
   .a-side { position: fixed; left: 0; top: 0; width: var(--side); z-index: 1050; transform: translateX(-100%); transition: transform .25s; }
@@ -244,6 +278,9 @@ a.kpi:hover { border-color: #c2c9da; color: inherit; }
   .switch-btn::after { content: ""; position: absolute; inset: -11px -8px; }
 }
 @media (max-width: 767.98px) {
+  .date-range { width: 100%; } .date-range .form-control { flex: 1; width: auto; }
+  .filters-bar .form-select { flex: 1; }
+  .table-foot { justify-content: center; }
   /* repeater rows stack into two columns instead of overflowing */
   .rep-head { display: none !important; }
   .rep-row { grid-template-columns: 1fr 1fr !important; }

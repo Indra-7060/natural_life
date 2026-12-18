@@ -172,4 +172,12 @@
     form.addEventListener('submit', () => { dirty = false; });
     window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
   });
+  // ------------------------------------------------------------------ clickable table rows
+  // A row with data-href opens its record when clicked anywhere, except on links, buttons and fields inside it.
+  document.addEventListener('click', (e) => {
+    const row = e.target.closest('tr[data-href]');
+    if (!row || e.target.closest('a, button, input, select, textarea, label')) return;
+    if (window.getSelection().toString()) return;                       // selecting text, not opening
+    if (e.metaKey || e.ctrlKey) window.open(row.dataset.href, '_blank'); else window.location = row.dataset.href;
+  });
 })();

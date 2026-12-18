@@ -75,6 +75,16 @@ $address = static fn (string $p) => implode('<br>', array_filter([
         </div>
 
         <div class="panel">
+            <div class="panel__head"><h2>Delivery</h2><?= $o['tracking_number'] ? '<span class="text-secondary small">Tracking added</span>' : '' ?></div>
+            <form class="panel__body row g-3 align-items-end" method="post" action="<?= site_url('admin/orders/' . $o['id'] . '/shipping') ?>"><?= csrf_field() ?>
+                <div class="col-md-3"><label class="form-label" for="courier_name">Courier</label><input class="form-control" id="courier_name" name="courier_name" value="<?= esc((string) $o['courier_name'], 'attr') ?>" placeholder="e.g. Delhivery"></div>
+                <div class="col-md-3"><label class="form-label" for="tracking_number">Tracking number</label><input class="form-control" id="tracking_number" name="tracking_number" value="<?= esc((string) $o['tracking_number'], 'attr') ?>"></div>
+                <div class="col-md-4"><label class="form-label" for="tracking_url">Tracking link</label><input class="form-control" type="url" id="tracking_url" name="tracking_url" value="<?= esc((string) $o['tracking_url'], 'attr') ?>" placeholder="https://"></div>
+                <div class="col-md-2 d-print-none"><button class="btn btn-light w-100" type="submit">Save</button></div>
+            </form>
+        </div>
+
+        <div class="panel">
             <div class="panel__head"><h2>History</h2></div>
             <div class="panel__body"><ul class="timeline"><?php foreach (array_reverse($o['history']) as $h): ?><li><span class="fw-semibold"><?= esc(OrderModel::STATUSES[$h['status']] ?? ucfirst($h['status'])) ?></span><?= $h['note'] ? ' — ' . esc((string) $h['note']) : '' ?><small><?= date('j M Y, g:i a', strtotime((string) $h['created_at'])) ?><?= $h['changed_by'] ? ' · ' . esc((string) $h['changed_by']) : '' ?></small></li><?php endforeach ?></ul></div>
         </div>
@@ -118,15 +128,6 @@ $address = static fn (string $p) => implode('<br>', array_filter([
             </div>
         </div>
 
-        <div class="panel">
-            <div class="panel__head"><h2>Delivery</h2><?= $o['tracking_number'] ? '<span class="text-secondary small">Tracking added</span>' : '' ?></div>
-            <form class="panel__body" method="post" action="<?= site_url('admin/orders/' . $o['id'] . '/shipping') ?>"><?= csrf_field() ?>
-                <label class="form-label" for="courier_name">Courier</label><input class="form-control mb-3" id="courier_name" name="courier_name" value="<?= esc((string) $o['courier_name'], 'attr') ?>" placeholder="e.g. Delhivery">
-                <label class="form-label" for="tracking_number">Tracking number</label><input class="form-control mb-3" id="tracking_number" name="tracking_number" value="<?= esc((string) $o['tracking_number'], 'attr') ?>">
-                <label class="form-label" for="tracking_url">Tracking link</label><input class="form-control mb-3" type="url" id="tracking_url" name="tracking_url" value="<?= esc((string) $o['tracking_url'], 'attr') ?>" placeholder="https://">
-                <button class="btn btn-light w-100 d-print-none" type="submit">Save delivery details</button>
-            </form>
-        </div>
     </div>
 </div>
 <?= $this->endSection() ?>

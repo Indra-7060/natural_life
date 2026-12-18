@@ -62,12 +62,12 @@
     Chart.defaults.font.family = '"Manrope", system-ui, sans-serif'; Chart.defaults.color = '#535d7c';
     new Chart(document.getElementById('salesChart'), {
         type: 'bar',
-        data: { labels: chart.labels, datasets: [{ label: 'Sales (₹)', data: chart.sales, backgroundColor: '#1a2b6d', borderRadius: 3, maxBarThickness: 18 }] },
+        data: { labels: chart.labels, datasets: [{ label: 'Sales (₹)', data: chart.sales, backgroundColor: '#1a2b6d', borderRadius: 2, maxBarThickness: 16 }] },
         options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => '₹' + c.parsed.y.toLocaleString('en-IN') + ' · ' + chart.orders[c.dataIndex] + ' order(s)' } } },
             scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { beginAtZero: true, suggestedMax: 1000, grid: { color: '#e9edf6' }, ticks: { callback: (v) => '₹' + v.toLocaleString('en-IN') } } } }
     });
     const keys = Object.keys(status);
-    const colors = { pending: '#e0a526', processing: '#2c4196', shipped: '#7cc142', completed: '#1a2b6d', cancelled: '#b9c3dd', refunded: '#b4321f' };
+    const colors = { pending: '#9fb0d9', processing: '#5c74c4', shipped: '#2c4196', completed: '#1a2b6d', cancelled: '#d3d9e6', refunded: '#c98b80' };
     if (keys.length) {
         new Chart(document.getElementById('statusChart'), {
             type: 'doughnut',

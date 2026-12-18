@@ -66,6 +66,8 @@ code { color: var(--navy); background: var(--cream); padding: 1px 6px; border-ra
 .a-crumbs a:hover { color: var(--navy); }
 .a-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 20px; }
 .a-head h1 { font-size: 1.6rem; margin: 0; }
+.a-head > div:first-child { flex: 1 1 360px; min-width: 0; }
+.a-head > div:first-child .a-sub { max-width: 820px; }
 .a-intro { color: var(--muted); max-width: 90ch; margin: -6px 0 20px; }
 .btn-icon.side-toggle { display: none; }
 

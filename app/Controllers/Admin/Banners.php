@@ -13,17 +13,33 @@ class Banners extends CrudController
     protected string $orderBy     = 'sort_order';
     protected string $orderDir    = 'ASC';
     protected string $mediaFolder = 'banners';
-    protected string $intro       = 'Slides shown in the homepage hero. They rotate in display order.';
-    protected array $columns      = ['image' => ['Image', 'image'], 'heading' => 'Headline', 'cta_url' => 'Button link', 'sort_order' => 'Order', 'is_active' => ['Active', 'toggle']];
+    protected string $intro       = 'Slides in the hero at the top of the home page. Banners that are on rotate in display order; the first one loads with the page.';
+    protected array $columns      = ['image' => ['', 'image'], 'heading' => 'Headline', 'button_label' => 'Button', 'slide_label' => 'Position', 'is_active' => ['On website', 'toggle']];
+    protected array $listSub      = ['eyebrow', ''];
+    protected string $publicUrl   = '/';
     protected array $fields       = [
-        'eyebrow'    => ['label' => 'Small label above the headline', 'type' => 'text', 'rules' => 'permit_empty|max_length[120]', 'col' => 6],
-        'heading'    => ['label' => 'Headline', 'type' => 'text', 'rules' => 'required|max_length[255]'],
-        'subheading' => ['label' => 'Supporting text', 'type' => 'textarea', 'rules' => 'permit_empty|max_length[500]'],
-        'image'      => ['label' => 'Image', 'type' => 'image', 'col' => 6, 'help' => 'Landscape image, at least 1600 px wide. The right-hand side stays visible.'],
-        'image_alt'  => ['label' => 'Image description (alt text)', 'type' => 'text', 'rules' => 'permit_empty|max_length[255]', 'col' => 6],
-        'cta_label'  => ['label' => 'Button label', 'type' => 'text', 'rules' => 'permit_empty|max_length[80]', 'col' => 4],
-        'cta_url'    => ['label' => 'Button link', 'type' => 'text', 'rules' => 'permit_empty|max_length[255]', 'col' => 4, 'help' => 'e.g. /shop or /product/your-product'],
-        'sort_order' => ['label' => 'Display order', 'type' => 'number', 'rules' => 'permit_empty|integer', 'col' => 2],
-        'is_active'  => ['label' => 'Active', 'type' => 'checkbox', 'col' => 2, 'default' => 1],
+        'eyebrow'    => ['label' => 'Small label above the headline', 'type' => 'text', 'rules' => 'permit_empty|max_length[120]', 'col' => 6, 'section' => 'Slide text', 'help' => 'Optional, e.g. “New · Low GI Jaggery”.'],
+        'heading'    => ['label' => 'Headline', 'type' => 'text', 'rules' => 'required|max_length[255]', 'help' => 'The last few words are shown in the highlight style. Keep it short, about 4–8 words.'],
+        'subheading' => ['label' => 'Supporting text', 'type' => 'textarea', 'rules' => 'permit_empty|max_length[500]', 'help' => 'One or two sentences under the headline.'],
+        'image'      => ['label' => 'Image', 'type' => 'image', 'col' => 6, 'section' => 'Image', 'help' => 'Landscape, about 1600 × 770 px. The right-hand side stays visible.'],
+        'image_alt'  => ['label' => 'Image description (alt text)', 'type' => 'text', 'rules' => 'permit_empty|max_length[255]', 'col' => 6, 'help' => 'Optional. A short description of the photo.'],
+        'cta_label'  => ['label' => 'Button label', 'type' => 'text', 'rules' => 'permit_empty|max_length[80]', 'col' => 6, 'section' => 'Button', 'help' => 'Leave blank for no button, e.g. “Shop now”.'],
+        'cta_url'    => ['label' => 'Button link', 'type' => 'text', 'rules' => 'permit_empty|max_length[255]', 'col' => 6, 'help' => 'e.g. /shop or /product/your-product. Blank goes to /shop.'],
+        'sort_order' => ['label' => 'Display order', 'type' => 'number', 'rules' => 'permit_empty|integer', 'col' => 4, 'section' => 'Display', 'help' => 'Lower numbers come first.'],
+        'is_active'  => ['label' => 'Show on the website', 'type' => 'checkbox', 'col' => 4, 'default' => 1],
     ];
+
+    /** "Shop now → /shop" and the slide number each banner gets on the home page. */
+    protected function listRows(array $rows): array
+    {
+        // Same query and order as the home page (Home::index).
+        $live = array_column(model('BannerModel')->select('id')->where('is_active', 1)->orderBy('sort_order')->findAll(), 'id');
+        foreach ($rows as &$b) {
+            $pos               = array_search($b['id'], $live);
+            $b['button_label'] = $b['cta_label'] ? $b['cta_label'] . ' → ' . ($b['cta_url'] ?: '/shop') : 'No button';
+            $b['slide_label']  = $pos === false ? 'Not shown' : 'Slide ' . ($pos + 1) . ' of ' . count($live);
+        }
+
+        return $rows;
+    }
 }

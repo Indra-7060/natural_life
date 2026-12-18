@@ -282,6 +282,8 @@ a.kpi:hover { border-color: var(--navy); color: inherit; }
 .tree-child .order-no { font-weight: 500; }
 .tree-top + .tree-child, .tree-child + .tree-child { border-top-color: var(--line-soft); }
 .link-path { font-size: .8rem; color: var(--muted); background: transparent; padding: 0; }
+.a-table .group-row th { background: var(--bg); color: var(--navy-deep); font-family: Outfit, sans-serif; font-size: .9rem; font-weight: 600; text-transform: none; letter-spacing: 0; padding: 10px 16px; }
+.thumb--round { border-radius: 50%; object-fit: cover; }
 .home-strip { display: flex; align-items: center; gap: 12px; padding: 12px 18px; margin-bottom: 16px; background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-lg); color: var(--ink); text-decoration: none; transition: border-color .15s; }
 .home-strip:hover { border-color: var(--navy); }
 .home-strip > i:first-child { width: 34px; height: 34px; border-radius: 10px; background: var(--sage-soft); color: var(--olive); display: grid; place-items: center; flex: none; }

@@ -11,8 +11,9 @@ $val    = static function (string $name, array $f) use ($row) {
 };
 ?>
 <?php
-// Title: the record's own name when editing (first text field), otherwise "Add …".
-$nameField = array_key_first(array_filter($fields, static fn ($f) => in_array($f['type'] ?? 'text', ['text', 'email'], true)));
+// Title: the record's own name when editing (a field marked 'title', else the first text field), otherwise "Add …".
+$nameField = array_key_first(array_filter($fields, static fn ($f) => ! empty($f['title'])))
+    ?? array_key_first(array_filter($fields, static fn ($f) => in_array($f['type'] ?? 'text', ['text', 'email'], true)));
 $heading   = $row && $nameField && trim((string) ($row[$nameField] ?? '')) !== '' ? plain((string) $row[$nameField], 80) : $title;
 ?>
 <div class="a-head">

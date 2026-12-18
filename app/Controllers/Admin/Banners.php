@@ -14,12 +14,12 @@ class Banners extends CrudController
     protected string $orderDir    = 'ASC';
     protected string $mediaFolder = 'banners';
     protected string $intro       = 'Slides in the hero at the top of the home page. Banners that are on rotate in display order; the first one loads with the page.';
-    protected array $columns      = ['image' => ['', 'image'], 'heading' => 'Headline', 'button_label' => 'Button', 'slide_label' => 'Position', 'is_active' => ['On website', 'toggle']];
+    protected array $columns      = ['image' => ['', 'image'], 'heading' => 'Headline', 'button_label' => 'Button', 'slide_label' => 'Slide', 'is_active' => ['On website', 'toggle']];
     protected array $listSub      = ['eyebrow', ''];
     protected string $publicUrl   = '/';
     protected array $fields       = [
         'eyebrow'    => ['label' => 'Small label above the headline', 'type' => 'text', 'rules' => 'permit_empty|max_length[120]', 'col' => 6, 'section' => 'Slide text', 'help' => 'Optional, e.g. “New · Low GI Jaggery”.'],
-        'heading'    => ['label' => 'Headline', 'type' => 'text', 'rules' => 'required|max_length[255]', 'help' => 'The last few words are shown in the highlight style. Keep it short, about 4–8 words.'],
+        'heading'    => ['label' => 'Headline', 'type' => 'text', 'rules' => 'required|max_length[255]', 'title' => true, 'help' => 'The last few words are shown in the highlight style. Keep it short, about 4–8 words.'],
         'subheading' => ['label' => 'Supporting text', 'type' => 'textarea', 'rules' => 'permit_empty|max_length[500]', 'help' => 'One or two sentences under the headline.'],
         'image'      => ['label' => 'Image', 'type' => 'image', 'col' => 6, 'section' => 'Image', 'help' => 'Landscape, about 1600 × 770 px. The right-hand side stays visible.'],
         'image_alt'  => ['label' => 'Image description (alt text)', 'type' => 'text', 'rules' => 'permit_empty|max_length[255]', 'col' => 6, 'help' => 'Optional. A short description of the photo.'],
@@ -37,7 +37,7 @@ class Banners extends CrudController
         foreach ($rows as &$b) {
             $pos               = array_search($b['id'], $live);
             $b['button_label'] = $b['cta_label'] ? $b['cta_label'] . ' → ' . ($b['cta_url'] ?: '/shop') : 'No button';
-            $b['slide_label']  = $pos === false ? 'Not shown' : 'Slide ' . ($pos + 1) . ' of ' . count($live);
+            $b['slide_label']  = $pos === false ? 'Not shown' : ($pos + 1) . ' of ' . count($live);
         }
 
         return $rows;

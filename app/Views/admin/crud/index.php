@@ -60,7 +60,7 @@ $label   = static fn ($col) => is_array($col) ? $col[0] : $col;
                             <?php endif ?>
                         <?php endforeach ?>
                         <td class="actions">
-                            <?php if (! empty($publicUrl) && ! $muted): ?><a class="btn-icon" href="<?= site_url(preg_replace_callback('/\{(\w+)\}/', static fn ($m) => rawurlencode((string) ($row[$m[1]] ?? '')), $publicUrl)) ?>" target="_blank" rel="noopener" title="View on website" aria-label="View on website"><i class="bi bi-box-arrow-up-right"></i></a><?php endif ?>
+                            <?php if (! empty($publicUrl) && ! $muted): ?><a class="btn-icon" href="<?= site_url(preg_replace_callback('/\{(\w+)\}/', static fn ($m) => implode('/', array_map('rawurlencode', explode('/', trim((string) ($row[$m[1]] ?? ''), '/')))), $publicUrl)) ?>" target="_blank" rel="noopener" title="View on website" aria-label="View on website"><i class="bi bi-box-arrow-up-right"></i></a><?php endif ?>
                             <a class="btn-icon" href="<?= $edit ?>" title="Edit" aria-label="Edit"><i class="bi bi-pencil"></i></a>
                             <?php if ($canDelete): ?>
                                 <form class="d-inline" method="post" action="<?= site_url($path . '/' . $row['id'] . '/delete') . $ctx ?>" data-confirm="Delete this <?= esc(admin_lower($singular), 'attr') ?>? This cannot be undone."><?= csrf_field() ?>

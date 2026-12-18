@@ -149,7 +149,7 @@ abstract class CrudController extends AdminController
         if ($this->publicUrl === '' || (array_key_exists('is_active', $row) && ! $row['is_active'])) {
             return null;
         }
-        $path = preg_replace_callback('/\{(\w+)\}/', static fn ($m) => rawurlencode((string) ($row[$m[1]] ?? '')), $this->publicUrl);
+        $path = preg_replace_callback('/\{(\w+)\}/', static fn ($m) => implode('/', array_map('rawurlencode', explode('/', trim((string) ($row[$m[1]] ?? ''), '/')))), $this->publicUrl);
 
         return site_url($path);
     }

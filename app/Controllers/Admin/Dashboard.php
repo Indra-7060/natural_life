@@ -60,8 +60,11 @@ class Dashboard extends AdminController
         if (mb_strlen($q) >= 2) {
             $db = db_connect();
             if (admin_can('catalogue')) {
-                foreach ($db->table('products')->where('deleted_at', null)->like('name', $q)->limit(8)->get()->getResultArray() as $r) {
+                foreach ($db->table('products')->where('deleted_at', null)->groupStart()->like('name', $q)->orLike('sku', $q)->groupEnd()->limit(8)->get()->getResultArray() as $r) {
                     $results['Products'][] = [$r['name'], site_url('admin/products/' . $r['id'] . '/edit'), money($r['price_min'])];
+                }
+                foreach ($db->table('product_categories')->like('name', $q)->limit(8)->get()->getResultArray() as $r) {
+                    $results['Categories'][] = [$r['name'], site_url('admin/categories/' . $r['id'] . '/edit'), '/product-category/' . $r['slug']];
                 }
             }
             if (admin_can('orders')) {
@@ -76,12 +79,20 @@ class Dashboard extends AdminController
             }
             if (admin_can('content')) {
                 foreach ($db->table('pages')->like('title', $q)->limit(8)->get()->getResultArray() as $r) {
-                    $results['Pages'][] = [$r['title'], site_url('admin/pages/' . $r['id'] . '/edit'), '/' . $r['slug']];
+                    $results['Pages'][] = [$r['title'], site_url($r['slug'] === 'home' ? 'admin/home' : 'admin/pages/' . $r['id'] . '/edit'), $r['slug'] === 'home' ? '/' : '/' . $r['slug']];
+                }
+                foreach ($db->table('faqs')->like('question', $q)->limit(8)->get()->getResultArray() as $r) {
+                    $results['FAQs'][] = [$r['question'], site_url('admin/faqs/' . $r['id'] . '/edit'), $r['is_active'] ? '' : 'Hidden'];
                 }
             }
             if (admin_can('blog')) {
                 foreach ($db->table('blog_posts')->like('title', $q)->limit(8)->get()->getResultArray() as $r) {
-                    $results['Blog posts'][] = [$r['title'], site_url('admin/posts/' . $r['id'] . '/edit'), ''];
+                    $results['Blog posts'][] = [$r['title'], site_url('admin/posts/' . $r['id'] . '/edit'), $r['published_at'] ? date('j M Y', strtotime((string) $r['published_at'])) : ''];
+                }
+            }
+            if (admin_can('inbox')) {
+                foreach ($db->table('contact_enquiries')->groupStart()->like('first_name', $q)->orLike('last_name', $q)->orLike('email', $q)->orLike('subject', $q)->groupEnd()->orderBy('id', 'DESC')->limit(8)->get()->getResultArray() as $r) {
+                    $results['Enquiries'][] = [trim($r['first_name'] . ' ' . $r['last_name']) . ($r['subject'] ? ' — ' . $r['subject'] : ''), site_url('admin/enquiries/' . $r['id']), date('j M Y', strtotime((string) $r['created_at']))];
                 }
             }
         }

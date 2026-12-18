@@ -1,13 +1,16 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
-<div class="a-head"><h1>Settings</h1></div>
+<div class="a-head">
+    <div><h1>Settings</h1><p class="a-sub">Store details used across the whole website. Changes show on the website straight away.</p></div>
+    <a class="btn btn-light" href="<?= site_url('/') ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> View website</a>
+</div>
 <div class="a-tabs" role="tablist">
     <?php foreach ($groups as $key => [$label]): ?><a class="<?= $group === $key ? 'is-active' : '' ?>" href="<?= site_url('admin/settings/' . $key) ?>" <?= $group === $key ? 'aria-current="page"' : '' ?>><?= esc($label) ?></a><?php endforeach ?>
 </div>
-<p class="a-intro"><?= esc($groups[$group][1]) ?>.</p>
 
 <form class="panel" method="post" action="<?= site_url('admin/settings/' . $group) ?>" enctype="multipart/form-data" data-guard style="max-width:920px">
     <?= csrf_field() ?>
+    <div class="panel__head"><h2><?= esc($groups[$group][0]) ?></h2><span class="text-secondary small"><?= esc($groups[$group][1]) ?></span></div>
     <div class="panel__body"><div class="row g-3">
         <?php foreach ($rows as $r): $val = old($r['key']) ?? $r['value']; ?>
             <div class="col-md-<?= in_array($r['type'], ['textarea'], true) ? 12 : ($r['type'] === 'number' ? 4 : 6) ?>">
@@ -24,7 +27,7 @@
             </div>
         <?php endforeach ?>
     </div></div>
-    <div class="form-foot"><button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> Save settings</button></div>
+    <div class="form-foot"><button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> Save changes</button></div>
 </form>
 
 <?php if ($group === 'shop'): ?>

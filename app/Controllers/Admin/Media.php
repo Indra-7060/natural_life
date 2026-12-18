@@ -20,6 +20,9 @@ class Media extends AdminController
         return $this->render('admin/media/index', [
             'title' => 'Media library', 'breadcrumbs' => [['Library', null], ['Media library', null]],
             'rows' => $rows, 'pager' => $pager, 'q' => $q, 'folder' => $folder, 'folders' => MediaLibrary::FOLDERS,
+            'folderCounts' => array_map('intval', array_column(db_connect()->query('SELECT folder, COUNT(*) n FROM media GROUP BY folder')->getResultArray(), 'n', 'folder')),
+            'totals'       => db_connect()->query('SELECT COUNT(*) n, COALESCE(SUM(size_bytes), 0) bytes FROM media')->getRowArray(),
+            'found'        => $pager->getTotal('admin'),
         ]);
     }
 

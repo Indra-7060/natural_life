@@ -10,14 +10,20 @@ class Subscribers extends AdminController
     {
         $model = model('NewsletterSubscriberModel');
         $q     = trim((string) $this->request->getGet('q'));
+        $show  = (string) $this->request->getGet('show');
         if ($q !== '') {
             $model->like('email', $q);
         }
+        if (in_array($show, ['subscribed', 'unsubscribed'], true)) {
+            $model->where('is_active', $show === 'subscribed' ? 1 : 0);
+        }
+        $rows   = $model->orderBy('id', 'DESC')->paginate(30, 'admin');
+        $counts = db_connect()->query('SELECT COUNT(*) all_n, SUM(is_active = 1) subscribed, SUM(is_active = 0) unsubscribed, SUM(created_at >= ?) last30 FROM newsletter_subscribers', [date('Y-m-d H:i:s', strtotime('-30 days'))])->getRowArray();
 
         return $this->render('admin/inbox/subscribers', [
             'title' => 'Newsletter subscribers', 'breadcrumbs' => [['Inbox', null], ['Newsletter', null]],
-            'rows' => $model->orderBy('id', 'DESC')->paginate(30, 'admin'), 'pager' => $model->pager, 'q' => $q,
-            'activeCount' => model('NewsletterSubscriberModel')->where('is_active', 1)->countAllResults(),
+            'rows' => $rows, 'pager' => $model->pager, 'q' => $q, 'show' => $show,
+            'counts' => array_map('intval', $counts), 'found' => $model->pager->getTotal('admin'),
         ]);
     }
 

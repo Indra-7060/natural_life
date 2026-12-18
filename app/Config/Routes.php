@@ -121,7 +121,6 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static functio
         $routes->get('orders/(:num)', 'Orders::show/$1');
         $routes->post('orders/(:num)/status', 'Orders::updateStatus/$1');
         $routes->post('orders/(:num)/shipping', 'Orders::updateShipping/$1');
-        $routes->post('orders/(:num)/payment', 'Orders::recordPayment/$1');
         $routes->post('orders/(:num)/note', 'Orders::saveNote/$1');
         $routes->get('customers', 'Customers::index');
         $routes->get('customers/(:num)', 'Customers::show/$1');

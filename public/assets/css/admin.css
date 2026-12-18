@@ -252,7 +252,6 @@ a.kpi:hover { border-color: #c2c9da; color: inherit; }
 .side-label { font-family: var(--font-body); font-size: .78rem; font-weight: 600; color: var(--muted); margin: 0 0 4px; letter-spacing: 0; }
 .panel address { line-height: 1.55; }
 .panel hr { border-color: var(--line); opacity: 1; margin: 16px 0; }
-.disclosure summary { font-weight: 600; color: var(--navy); cursor: pointer; }
 @media print {
   .a-side, .a-top, .a-crumbs, .d-print-none, .a-flash { display: none !important; }
   .a-shell { display: block; } .a-content { padding: 0; max-width: none; }

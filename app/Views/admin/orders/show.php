@@ -59,19 +59,7 @@ $address = static fn (string $p) => implode('<br>', array_filter([
                     </tr><?php endforeach ?></tbody>
                 </table></div>
             <?php else: ?><div class="panel__body pb-0"><p class="text-secondary mb-0">No payment attempts recorded yet. Payment method: <?= esc(ucfirst((string) $o['payment_method'])) ?>.</p></div><?php endif ?>
-            <?php if ($o['payment_status'] !== 'paid'): ?>
-                <div class="panel__body d-print-none">
-                    <details class="disclosure">
-                        <summary>Record a payment received outside the gateway</summary>
-                        <form class="row g-3 mt-1" method="post" action="<?= site_url('admin/orders/' . $o['id'] . '/payment') ?>" data-confirm="Mark this order as paid (<?= money($o['grand_total']) ?>)? Only do this after confirming the money has been received." data-confirm-label="Mark as paid"><?= csrf_field() ?>
-                            <div class="col-md-6"><label class="form-label" for="reference">Payment reference *</label><input class="form-control" id="reference" name="reference" placeholder="Bank / UPI reference" required></div>
-                            <div class="col-md-6"><label class="form-label" for="mode">Mode</label><input class="form-control" id="mode" name="mode" placeholder="e.g. Bank transfer"></div>
-                            <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="confirm" name="confirm" value="1" required><label class="form-check-label" for="confirm">I have confirmed that <?= money($o['grand_total']) ?> has been received.</label></div></div>
-                            <div class="col-12"><button class="btn btn-primary" type="submit">Record payment</button></div>
-                        </form>
-                    </details>
-                </div>
-            <?php else: ?><div class="pb-3"></div><?php endif ?>
+            <div class="pb-3"></div>
         </div>
 
         <div class="panel">

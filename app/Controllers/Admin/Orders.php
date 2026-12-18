@@ -90,7 +90,7 @@ class Orders extends AdminController
         }
         // An unpaid order cannot move into fulfilment.
         if (in_array($status, ['processing', 'shipped', 'completed'], true) && $order['payment_status'] !== 'paid') {
-            return redirect()->back()->with('error', 'Record the payment before moving this order to “' . OrderModel::STATUSES[$status] . '”.');
+            return redirect()->back()->with('error', 'This order has not been paid yet, so it cannot be moved to “' . OrderModel::STATUSES[$status] . '”. Payments are confirmed by CCAvenue.');
         }
 
         (new OrderService())->setStatus($order, $status, $this->admin['name'], trim((string) $this->request->getPost('note')) ?: null);
@@ -116,29 +116,6 @@ class Orders extends AdminController
         (new OrderService())->log($id, $order['status'], 'Shipping details updated' . ($data['tracking_number'] ? ' (tracking ' . $data['tracking_number'] . ')' : '') . '.', $this->admin['name']);
 
         return redirect()->back()->with('success', 'Shipping details saved.');
-    }
-
-    /**
-     * Records a payment received outside the gateway (e.g. bank transfer confirmed by accounts).
-     * Gateway payments are recorded automatically and only from a verified CCAvenue response.
-     */
-    public function recordPayment(int $id)
-    {
-        $order = $this->find($id);
-        if ($order['payment_status'] === 'paid') {
-            return redirect()->back()->with('info', 'This order is already marked as paid.');
-        }
-        if (! $this->validate(['reference' => ['label' => 'Payment reference', 'rules' => 'required|min_length[3]|max_length[120]'], 'confirm' => ['label' => 'Confirmation', 'rules' => 'required']])) {
-            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
-        }
-        $ref = trim((string) $this->request->getPost('reference'));
-        model('PaymentModel')->insert([
-            'order_id' => $id, 'gateway' => 'manual', 'status' => 'Success', 'amount' => $order['grand_total'], 'gateway_reference' => $ref,
-            'payment_mode' => trim((string) $this->request->getPost('mode')) ?: 'Offline', 'message' => 'Recorded by ' . $this->admin['name'], 'verified' => 1,
-        ]);
-        (new OrderService())->markPaid($order, $this->admin['name'], 'Payment recorded manually (ref ' . $ref . ').');
-
-        return redirect()->back()->with('success', 'Payment recorded and order moved to Processing.');
     }
 
     public function saveNote(int $id)

@@ -12,7 +12,7 @@ class MenuItems extends CrudController
     protected string $modelName = 'MenuItemModel';
     protected string $path      = 'admin/menu-items';
     protected string $plural    = 'Menu items';
-    protected string $singular  = 'Menu item';
+    protected string $singular  = 'Link';
     protected string $group     = 'Navigation';
     protected string $orderBy   = 'COALESCE(menu_items.parent_id, menu_items.id), menu_items.parent_id IS NOT NULL, menu_items.sort_order';
     protected string $orderDir  = '';
@@ -30,6 +30,16 @@ class MenuItems extends CrudController
         return $menu;
     }
 
+    /** Edit/add screens: back link and breadcrumb name the menu, under Navigation. */
+    protected function form(?array $row): string
+    {
+        $this->plural   = $this->menu()['name'];
+        $this->singular = 'Link';
+        $this->group    = 'Navigation';
+
+        return parent::form($row);
+    }
+
     protected function contextQuery(): string
     {
         return '?menu=' . $this->menu()['id'];
@@ -37,11 +47,24 @@ class MenuItems extends CrudController
 
     public function index(): string
     {
-        $menu         = $this->menu();
-        $this->plural = $menu['name'];
-        $this->intro  = 'Items with a parent appear in that item’s drop-down panel. Items sharing a column heading are grouped together in the panel.';
+        $menu  = $this->menu();
+        $items = model('MenuItemModel')->where('menu_id', $menu['id'])->orderBy('sort_order')->orderBy('id')->findAll();
+        $tops  = array_values(array_filter($items, static fn ($i) => $i['parent_id'] === null));
+        foreach ($tops as &$t) {
+            $t['children'] = array_values(array_filter($items, static fn ($i) => (int) $i['parent_id'] === (int) $t['id']));
+        }
 
-        return parent::index();
+        return $this->render('admin/menus/items', [
+            'title'       => $menu['name'],
+            'breadcrumbs' => [['Website content', null], ['Navigation', site_url('admin/menus')], [$menu['name'], null]],
+            'menu'        => $menu,
+            'where'       => Menus::LOCATIONS[$menu['location']] ?? ['', $menu['location']],
+            'tops'        => $tops,
+            'total'       => count($items),
+            'hidden'      => count(array_filter($items, static fn ($i) => ! $i['is_active'])),
+            'path'        => $this->path,
+            'ctx'         => $this->contextQuery(),
+        ]);
     }
 
     protected function listQuery(Model $model): void
@@ -62,14 +85,14 @@ class MenuItems extends CrudController
         }
 
         return [
-            'label'        => ['label' => 'Label', 'type' => 'text', 'rules' => 'required|max_length[120]', 'col' => 6],
+            'label'        => ['label' => 'Label', 'type' => 'text', 'rules' => 'required|max_length[120]', 'col' => 6, 'section' => 'Link'],
             'url'          => ['label' => 'Link', 'type' => 'text', 'rules' => 'required|max_length[255]', 'col' => 6, 'help' => 'A path on this site (e.g. /shop) or a full https:// address.'],
-            'parent_id'    => ['label' => 'Parent item', 'type' => 'select', 'options' => $options, 'rules' => 'permit_empty|is_natural_no_zero', 'col' => 6],
-            'group_label'  => ['label' => 'Column heading in the drop-down', 'type' => 'text', 'rules' => 'permit_empty|max_length[80]', 'col' => 6],
-            'description'  => ['label' => 'Short description', 'type' => 'text', 'rules' => 'permit_empty|max_length[160]', 'col' => 6],
-            'sort_order'   => ['label' => 'Display order', 'type' => 'number', 'rules' => 'permit_empty|integer', 'col' => 2],
-            'open_new_tab' => ['label' => 'Open in a new tab', 'type' => 'checkbox', 'col' => 2],
-            'is_active'    => ['label' => 'Active', 'type' => 'checkbox', 'col' => 2, 'default' => 1],
+            'parent_id'    => ['label' => 'Show inside', 'type' => 'select', 'options' => $options, 'rules' => 'permit_empty|is_natural_no_zero', 'col' => 6, 'section' => 'Placement', 'help' => 'Top level, or inside another item’s drop-down.'],
+            'group_label'  => ['label' => 'Column heading in the drop-down', 'type' => 'text', 'rules' => 'permit_empty|max_length[80]', 'col' => 6, 'help' => 'Drop-down items with the same heading are grouped together.'],
+            'description'  => ['label' => 'Short description', 'type' => 'text', 'rules' => 'permit_empty|max_length[160]', 'col' => 6, 'help' => 'Optional one-line note under the label in a drop-down.'],
+            'sort_order'   => ['label' => 'Display order', 'type' => 'number', 'rules' => 'permit_empty|integer', 'col' => 6, 'help' => 'Lower numbers come first.'],
+            'open_new_tab' => ['label' => 'Open in a new tab', 'type' => 'checkbox', 'col' => 6],
+            'is_active'    => ['label' => 'Show on the website', 'type' => 'checkbox', 'col' => 6, 'default' => 1],
         ];
     }
 

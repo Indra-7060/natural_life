@@ -275,6 +275,13 @@ a.kpi:hover { border-color: var(--navy); color: inherit; }
 .step-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--cream); color: var(--navy); font-size: .78rem; font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chip { font-size: .72rem; font-weight: 600; color: var(--muted); background: var(--bg); border: 1px solid var(--line-soft); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.chip--off { opacity: .55; text-decoration: line-through; }
+.tree-label { display: flex; align-items: flex-start; gap: 10px; }
+.tree-child .tree-label { padding-left: 14px; }
+.tree-branch { width: 14px; height: 12px; border-left: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); border-bottom-left-radius: 6px; margin-top: 1px; flex: none; }
+.tree-child .order-no { font-weight: 500; }
+.tree-top + .tree-child, .tree-child + .tree-child { border-top-color: var(--line-soft); }
+.link-path { font-size: .8rem; color: var(--muted); background: transparent; padding: 0; }
 .home-strip { display: flex; align-items: center; gap: 12px; padding: 12px 18px; margin-bottom: 16px; background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-lg); color: var(--ink); text-decoration: none; transition: border-color .15s; }
 .home-strip:hover { border-color: var(--navy); }
 .home-strip > i:first-child { width: 34px; height: 34px; border-radius: 10px; background: var(--sage-soft); color: var(--olive); display: grid; place-items: center; flex: none; }

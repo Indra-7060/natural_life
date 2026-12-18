@@ -13,7 +13,7 @@ class Product extends BaseController
         if (! $product) {
             throw PageNotFoundException::forPageNotFound();
         }
-        $product = $model->withDetails($product);
+        $product = $model->withDetails($product, true);
 
         $crumb = [['Home', site_url('/')], ['Shop', site_url('shop')]];
         if ($product['category_slug']) {

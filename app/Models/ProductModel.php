@@ -89,12 +89,25 @@ class ProductModel extends Model
         return $b->first();
     }
 
-    /** Adds gallery, variations and specification rows to a product row. */
-    public function withDetails(array $product): array
+    /**
+     * Adds gallery, variations and specification rows to a product row.
+     * $uniqueImages drops repeat rows for the same file (storefront); the admin editor keeps every row so a duplicate can be removed.
+     */
+    public function withDetails(array $product, bool $uniqueImages = false): array
     {
         $db = $this->db;
         $product['images'] = $db->table('product_images')->where('product_id', $product['id'])
             ->orderBy('is_primary', 'DESC')->orderBy('sort_order')->orderBy('id')->get()->getResultArray();
+        if ($uniqueImages) {
+            $seen              = [];
+            $product['images'] = array_values(array_filter($product['images'], static function (array $image) use (&$seen): bool {
+                if (isset($seen[$image['path']])) {
+                    return false;
+                }
+
+                return $seen[$image['path']] = true;
+            }));
+        }
         $product['variations'] = $db->table('product_variations')->where('product_id', $product['id'])
             ->orderBy('sort_order')->orderBy('id')->get()->getResultArray();
         $product['attributes'] = $db->table('product_attributes')->where('product_id', $product['id'])

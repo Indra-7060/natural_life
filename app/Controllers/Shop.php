@@ -98,6 +98,6 @@ class Shop extends BaseController
             throw PageNotFoundException::forPageNotFound();
         }
 
-        return view('shop/quick_view', ['product' => $model->withDetails($product), 'wishlistIds' => $this->wishlist->ids()]);
+        return view('shop/quick_view', ['product' => $model->withDetails($product, true), 'wishlistIds' => $this->wishlist->ids()]);
     }
 }

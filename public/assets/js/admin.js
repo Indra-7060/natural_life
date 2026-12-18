@@ -172,46 +172,4 @@
     form.addEventListener('submit', () => { dirty = false; });
     window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
   });
-  // ------------------------------------------------------------------ motion: staggered entrance + two-way reveal on scroll
-  // Every panel, card and media tile fades and rises in when it enters the viewport and resets
-  // once it has left completely, so it animates again from whichever side it comes back.
-  // A block is never hidden while it holds keyboard focus or while a dialog is open, so a form
-  // being filled in cannot disappear.
-  (function () {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    $$('.a-nav > *').forEach((el, i) => el.style.setProperty('--i', i));
-    if (reduced) return;
-    const blocks = $$('.a-content .panel, .a-content .kpi, .a-content .media-card')
-      .filter((el) => !el.closest('.modal') && !el.parentElement.closest('.panel'));
-    if (!blocks.length) return;
-
-    blocks.forEach((el) => el.classList.add('a-reveal'));
-    void document.body.offsetWidth;                       // commit the hidden state so the first reveal animates
-
-    let first = true;
-    const check = () => {
-      const vh = window.innerHeight;
-      const busy = !!document.querySelector('.modal.show');
-      let n = 0;
-      blocks.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.width === 0 && r.height === 0) return;
-        const isIn = el.classList.contains('is-in');
-        if (!isIn && r.top < vh * 0.94 && r.bottom > vh * 0.03) {
-          if (first) { el.style.transitionDelay = Math.min(n++, 10) * 60 + 'ms'; setTimeout(() => { el.style.transitionDelay = ''; }, 1400); }
-          el.classList.add('is-in');
-        } else if (isIn && !busy && (r.bottom < -80 || r.top > vh + 80) && !el.contains(document.activeElement)) {
-          el.style.setProperty('--ry', r.bottom < 0 ? '-26px' : '26px');   // come back from the side it left
-          el.classList.remove('is-in');
-        }
-      });
-      first = false;
-    };
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check);
-    window.addEventListener('load', check);
-    window.addEventListener('hashchange', () => setTimeout(check, 60));   // #gallery, #sections links
-    document.addEventListener('focusin', check);                            // tabbing to a field in a hidden block shows it
-    check();
-  })();
 })();

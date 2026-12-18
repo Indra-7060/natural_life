@@ -59,15 +59,15 @@
 (function () {
     const chart = <?= json_encode($chart) ?>;
     const status = <?= json_encode($status ?: new stdClass()) ?>;
-    Chart.defaults.font.family = '"DM Sans", system-ui, sans-serif'; Chart.defaults.color = '#667065';
+    Chart.defaults.font.family = '"Manrope", system-ui, sans-serif'; Chart.defaults.color = '#535d7c';
     new Chart(document.getElementById('salesChart'), {
         type: 'bar',
-        data: { labels: chart.labels, datasets: [{ label: 'Sales (₹)', data: chart.sales, backgroundColor: '#1f3a2b', borderRadius: 3, maxBarThickness: 18 }] },
+        data: { labels: chart.labels, datasets: [{ label: 'Sales (₹)', data: chart.sales, backgroundColor: '#1a2b6d', borderRadius: 3, maxBarThickness: 18 }] },
         options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => '₹' + c.parsed.y.toLocaleString('en-IN') + ' · ' + chart.orders[c.dataIndex] + ' order(s)' } } },
-            scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { beginAtZero: true, suggestedMax: 1000, grid: { color: '#eeece4' }, ticks: { callback: (v) => '₹' + v.toLocaleString('en-IN') } } } }
+            scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { beginAtZero: true, suggestedMax: 1000, grid: { color: '#e9edf6' }, ticks: { callback: (v) => '₹' + v.toLocaleString('en-IN') } } } }
     });
     const keys = Object.keys(status);
-    const colors = { pending: '#c89b3c', processing: '#4f8fa8', shipped: '#a9b8a0', completed: '#1f3a2b', cancelled: '#b9b6aa', refunded: '#b4633a' };
+    const colors = { pending: '#e0a526', processing: '#2c4196', shipped: '#7cc142', completed: '#1a2b6d', cancelled: '#b9c3dd', refunded: '#b4321f' };
     if (keys.length) {
         new Chart(document.getElementById('statusChart'), {
             type: 'doughnut',

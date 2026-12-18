@@ -270,6 +270,7 @@ a.kpi:hover { border-color: var(--navy); color: inherit; }
 .a-table tr.is-muted .order-no { color: var(--muted); }
 .form-side-sticky { position: sticky; top: 78px; }
 .crud-form { max-width: 980px; }
+.crud-form .row > .col-12:first-child .form-section { border-top: 0; padding-top: 0; margin-top: 0; }
 .thumb--empty { display: grid !important; place-items: center; color: #b3bbcf; }
 @media print {
   .a-side, .a-top, .a-crumbs, .d-print-none, .a-flash { display: none !important; }

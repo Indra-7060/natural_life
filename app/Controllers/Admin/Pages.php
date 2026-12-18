@@ -13,11 +13,26 @@ class Pages extends AdminController
 
     public function index(): string
     {
+        $q    = trim((string) $this->request->getGet('q'));
+        $show = (string) $this->request->getGet('show');
+        $db   = db_connect();
+        $list = $db->table('pages p')->select('p.*, (SELECT COUNT(*) FROM page_sections s WHERE s.page_id = p.id) AS section_count, (SELECT COUNT(*) FROM page_sections s WHERE s.page_id = p.id AND s.is_active = 1) AS shown_count', false)
+            ->where('p.slug !=', 'home');
+        if ($q !== '') {
+            $list->groupStart()->like('p.title', $q)->orLike('p.slug', $q)->groupEnd();
+        }
+        if (in_array($show, ['published', 'draft'], true)) {
+            $list->where('p.is_published', $show === 'published' ? 1 : 0);
+        }
+        $counts = $db->query('SELECT COUNT(*) all_n, SUM(is_published = 1) published, SUM(is_published = 0) draft FROM pages WHERE slug != "home"')->getRowArray();
+
         return $this->render('admin/pages/index', [
             'title' => 'Pages', 'breadcrumbs' => [['Website content', null], ['Pages', null]],
-            'rows'  => db_connect()->table('pages p')->select('p.*, (SELECT COUNT(*) FROM page_sections s WHERE s.page_id = p.id) AS section_count', false)
-                ->where('p.slug !=', 'home')->orderBy('p.title')->get()->getResultArray(),
+            'rows'  => $list->orderBy('p.title')->get()->getResultArray(),
             'templates' => Page::TEMPLATES,
+            'counts'    => array_map('intval', $counts),
+            'filters'   => ['q' => $q, 'show' => $show],
+            'home'      => $db->table('pages')->select('updated_at')->where('slug', 'home')->get()->getRowArray(),
         ]);
     }
 

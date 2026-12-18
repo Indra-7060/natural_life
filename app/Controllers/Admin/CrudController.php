@@ -62,6 +62,12 @@ abstract class CrudController extends AdminController
     {
     }
 
+    /** Hook: add display-only values to the rows of the current list page. */
+    protected function listRows(array $rows): array
+    {
+        return $rows;
+    }
+
     /** Hook: return a message to block deletion. */
     protected function blockDelete(array $row): ?string
     {
@@ -88,7 +94,7 @@ abstract class CrudController extends AdminController
         }
         // An empty direction means $orderBy is a raw SQL expression (used for tree ordering).
         $this->orderDir === '' ? $model->orderBy($this->orderBy, '', false) : $model->orderBy($this->orderBy, $this->orderDir);
-        $rows = $model->paginate($this->perPage, 'admin');
+        $rows = $this->listRows($model->paginate($this->perPage, 'admin'));
 
         return $this->render('admin/crud/index', [
             'title'       => $this->plural,

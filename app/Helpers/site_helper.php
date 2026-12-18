@@ -213,6 +213,7 @@ if (! function_exists('status_badge')) {
             'cancelled' => 'secondary', 'refunded' => 'dark', 'unpaid' => 'warning', 'paid' => 'success', 'failed' => 'danger',
             'new' => 'warning', 'read' => 'info', 'replied' => 'success', 'closed' => 'secondary',
             'in_stock' => 'success', 'out_of_stock' => 'danger',
+            'active' => 'success', 'scheduled' => 'info', 'expired' => 'secondary', 'used_up' => 'secondary', 'inactive' => 'secondary',
         ];
         $label = ucfirst(str_replace('_', ' ', $status));
 

@@ -272,6 +272,13 @@ a.kpi:hover { border-color: var(--navy); color: inherit; }
 .crud-form { max-width: 980px; }
 .crud-form .row > .col-12:first-child .form-section { border-top: 0; padding-top: 0; margin-top: 0; }
 .thumb--empty { display: grid !important; place-items: center; color: #b3bbcf; }
+.step-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--cream); color: var(--navy); font-size: .78rem; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: .72rem; font-weight: 600; color: var(--muted); background: var(--bg); border: 1px solid var(--line-soft); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.link-list a { display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--line-soft); color: var(--ink); text-decoration: none; transition: background .15s; }
+.link-list a:first-child { border-top: 0; }
+.link-list a:hover { background: var(--bg); }
+.link-list a > i:first-child { width: 34px; height: 34px; border-radius: 10px; background: var(--cream); color: var(--navy); display: grid; place-items: center; flex: none; }
 @media print {
   .a-side, .a-top, .a-crumbs, .d-print-none, .a-flash { display: none !important; }
   .a-shell { display: block; } .a-content { padding: 0; max-width: none; }

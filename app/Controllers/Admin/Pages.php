@@ -51,7 +51,24 @@ class Pages extends AdminController
             'page'        => $page,
             'sections'    => model('PageSectionModel')->where('page_id', $id)->orderBy('sort_order')->findAll(),
             'templates'   => Page::TEMPLATES,
+            'homeLinks'   => $isHome ? $this->homeLinks() : [],
         ]);
+    }
+
+    /** Other content shown on the home page, managed in its own section: [label, admin path, icon, count line]. */
+    private function homeLinks(): array
+    {
+        $db = db_connect();
+        $n  = static fn (string $table, array $where) => $db->table($table)->where($where)->countAllResults();
+
+        return [
+            ['Hero banners', 'admin/banners', 'images', $n('banners', ['is_active' => 1]) . ' shown'],
+            ['Featured products', 'admin/products', 'star', $n('products', ['is_featured' => 1, 'is_visible' => 1, 'deleted_at' => null]) . ' featured'],
+            ['Testimonials', 'admin/testimonials', 'chat-quote', $n('testimonials', ['is_active' => 1]) . ' shown'],
+            ['FAQs', 'admin/faqs', 'question-circle', $n('faqs', ['is_active' => 1, 'show_on_home' => 1]) . ' on the home page'],
+            ['Certifications', 'admin/certifications', 'patch-check', $n('certifications', ['is_active' => 1]) . ' shown'],
+            ['Blog posts', 'admin/posts', 'journal-text', $n('blog_posts', ['is_published' => 1]) . ' published, newest shown'],
+        ];
     }
 
     public function store()
@@ -143,8 +160,12 @@ class Pages extends AdminController
         $page    = $this->find((int) $section['page_id']);
         $isHome  = $page['slug'] === 'home';
 
+        $siblings = array_column(model('PageSectionModel')->select('id')->where('page_id', $page['id'])->orderBy('sort_order')->findAll(), 'id');
+
         return $this->render('admin/pages/section', [
             'title'       => $section['admin_label'],
+            'position'    => array_search($section['id'], $siblings) + 1,
+            'sectionCount'=> count($siblings),
             'breadcrumbs' => [['Website content', null], [$isHome ? 'Home page' : $page['title'], site_url($isHome ? 'admin/home' : 'admin/pages/' . $page['id'] . '/edit')], [$section['admin_label'], null]],
             'section'     => $section,
             'page'        => $page,

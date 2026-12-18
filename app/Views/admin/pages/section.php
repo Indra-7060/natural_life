@@ -16,8 +16,19 @@ $row   = static function ($i, array $r) use ($keys, $names, $cols) {
 };
 $back = site_url($page['slug'] === 'home' ? 'admin/home' : 'admin/pages/' . $page['id'] . '/edit') . '#sections';
 ?>
-<div class="a-head"><h1><?= esc($s['admin_label']) ?></h1><a class="btn btn-light" href="<?= site_url($page['slug'] === 'home' ? '/' : $page['slug']) ?>" target="_blank" rel="noopener"><i class="bi bi-eye"></i> View page</a></div>
-<form class="panel" method="post" action="<?= site_url('admin/pages/sections/' . $s['id']) ?>" enctype="multipart/form-data" data-guard novalidate>
+<?php $pageName = $page['slug'] === 'home' ? 'Home page' : $page['title']; ?>
+<div class="a-head">
+    <div>
+        <a class="a-back" href="<?= $back ?>"><i class="bi bi-arrow-left"></i> <?= esc($pageName) ?></a>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
+            <h1><?= esc($s['admin_label']) ?></h1>
+            <?= $s['is_active'] ? '<span class="badge-status badge-status--success">Shown</span>' : '<span class="badge-status badge-status--secondary">Hidden</span>' ?>
+        </div>
+        <p class="a-sub">Section <?= (int) ($position ?? 0) ?> of <?= (int) ($sectionCount ?? 0) ?> on the <?= esc(strtolower($pageName) === 'home page' ? 'home page' : $pageName . ' page') ?><?= ! empty($s['updated_at']) ? ' · Last updated ' . date('j M Y, g:i a', strtotime((string) $s['updated_at'])) : '' ?></p>
+    </div>
+    <a class="btn btn-light" href="<?= site_url($page['slug'] === 'home' ? '/' : $page['slug']) ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> View page</a>
+</div>
+<form class="panel crud-form" method="post" action="<?= site_url('admin/pages/sections/' . $s['id']) ?>" enctype="multipart/form-data" data-guard novalidate>
     <?= csrf_field() ?>
     <div class="panel__body"><div class="row g-3">
         <div class="col-md-4"><label class="form-label" for="eyebrow">Small label</label><input class="form-control" id="eyebrow" name="eyebrow" value="<?= esc((string) $v('eyebrow'), 'attr') ?>" maxlength="120"></div>
@@ -39,7 +50,7 @@ $back = site_url($page['slug'] === 'home' ? 'admin/home' : 'admin/pages/' . $pag
             </div>
         <?php endif ?>
     </div></div>
-    <div class="form-foot"><button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> Save section</button><a class="btn btn-light" href="<?= $back ?>">Back</a>
+    <div class="form-foot"><button class="btn btn-primary" type="submit"><i class="bi bi-check-lg"></i> Save changes</button><a class="btn btn-light" href="<?= $back ?>">Cancel</a>
         <span class="form-text ms-auto d-none d-md-inline">Leave a field empty to hide that part of the section.</span></div>
 </form>
 <?= $this->endSection() ?>

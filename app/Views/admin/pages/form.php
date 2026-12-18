@@ -16,7 +16,7 @@ $homeLinks = $homeLinks ?? [];
             <h1><?= $isHome ? 'Home page' : ($page ? esc($page['title']) : 'Add page') ?></h1>
             <?php if ($page && ! $isHome): ?><?= $page['is_published'] ? '<span class="badge-status badge-status--success">Published</span>' : '<span class="badge-status badge-status--secondary">Draft</span>' ?><?php endif ?>
         </div>
-        <p class="a-sub"><?php if ($page): ?><?= $sections ? count($sections) . ' sections · ' . $shownN . ' shown' : esc($templates[$page['template']] ?? ucfirst($page['template'])) . ' layout' ?><?= ! empty($page['updated_at']) ? ' · Last updated ' . date('j M Y, g:i a', strtotime((string) $page['updated_at'])) : '' ?><?php else: ?>Fields marked * are required.<?php endif ?></p>
+        <p class="a-sub"><?php if ($page): ?><?= $sections ? count($sections) . ' section' . (count($sections) === 1 ? '' : 's') . ' · ' . $shownN . ' shown' : esc($templates[$page['template']] ?? ucfirst($page['template'])) . ' layout' ?><?= ! empty($page['updated_at']) ? ' · Last updated ' . date('j M Y, g:i a', strtotime((string) $page['updated_at'])) : '' ?><?php else: ?>Fields marked * are required.<?php endif ?></p>
     </div>
     <?php if ($page): ?><a class="btn btn-light" href="<?= site_url($isHome ? '/' : $page['slug']) ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> View page</a><?php endif ?>
 </div>

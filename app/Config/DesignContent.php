@@ -13,6 +13,33 @@ namespace Config;
  */
 final class DesignContent
 {
+    /**
+     * Sections whose content appears on a different address than their page's own slug
+     * (the "Our Profile" page feeds both /about-naturalife and /our-story). Keys ending
+     * in "*" match by prefix.
+     */
+    public const SHOWN_ON = [
+        'about-naturalife' => ['hero' => 'our-story', 'story-*' => 'our-story', 'journey' => 'our-story', 'ourstory-belief' => 'our-story'],
+    ];
+
+    /** Public path where a section is shown. */
+    public static function pathFor(string $pageSlug, string $sectionKey): string
+    {
+        foreach (self::SHOWN_ON[$pageSlug] ?? [] as $key => $path) {
+            if ($key === $sectionKey || (str_ends_with($key, '*') && str_starts_with($sectionKey, rtrim($key, '*')))) {
+                return $path;
+            }
+        }
+
+        return $pageSlug === 'home' ? '/' : $pageSlug;
+    }
+
+    /** True for sections whose heading supports *accent* words (the designed pages). */
+    public static function usesAccent(string $pageSlug, string $sectionKey): bool
+    {
+        return isset(self::SECTIONS[$pageSlug][$sectionKey]);
+    }
+
     public const SECTIONS = [
         'about-naturalife' => [
             'profile-hero' => [

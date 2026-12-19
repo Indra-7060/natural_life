@@ -187,6 +187,8 @@ class Pages extends AdminController
             'breadcrumbs' => [['Website content', null], [$isHome ? 'Home page' : $page['title'], site_url($isHome ? 'admin/home' : 'admin/pages/' . $page['id'] . '/edit')], [$section['admin_label'], null]],
             'section'     => $section,
             'page'        => $page,
+            'viewUrl'     => site_url(\Config\DesignContent::pathFor($page['slug'], $section['section_key'])),
+            'accentHelp'  => \Config\DesignContent::usesAccent($page['slug'], $section['section_key']) || str_contains((string) $section['heading'], '*'),
             'items'       => section_items($section),
         ]);
     }

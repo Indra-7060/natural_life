@@ -26,13 +26,13 @@ $back = site_url($page['slug'] === 'home' ? 'admin/home' : 'admin/pages/' . $pag
         </div>
         <p class="a-sub">Section <?= (int) ($position ?? 0) ?> of <?= (int) ($sectionCount ?? 0) ?> on the <?= esc(strtolower($pageName) === 'home page' ? 'home page' : $pageName . ' page') ?><?= ! empty($s['updated_at']) ? ' · Last updated ' . date('j M Y, g:i a', strtotime((string) $s['updated_at'])) : '' ?></p>
     </div>
-    <a class="btn btn-light" href="<?= site_url($page['slug'] === 'home' ? '/' : $page['slug']) ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> View page</a>
+    <a class="btn btn-light" href="<?= esc($viewUrl, 'attr') ?>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> View page</a>
 </div>
 <form class="panel crud-form" method="post" action="<?= site_url('admin/pages/sections/' . $s['id']) ?>" enctype="multipart/form-data" data-guard novalidate>
     <?= csrf_field() ?>
     <div class="panel__body"><div class="row g-3">
         <div class="col-md-4"><label class="form-label" for="eyebrow">Small label</label><input class="form-control" id="eyebrow" name="eyebrow" value="<?= esc((string) $v('eyebrow'), 'attr') ?>" maxlength="120"></div>
-        <div class="col-md-8"><label class="form-label" for="heading">Heading</label><input class="form-control" id="heading" name="heading" value="<?= esc((string) $v('heading'), 'attr') ?>" maxlength="255"></div>
+        <div class="col-md-8"><label class="form-label" for="heading">Heading</label><input class="form-control" id="heading" name="heading" value="<?= esc((string) $v('heading'), 'attr') ?>" maxlength="255"><?php if (! empty($accentHelp)): ?><div class="form-text">Wrap words in *asterisks* to show them in the green accent style, e.g. <code>A food company for the *family table.*</code></div><?php endif ?></div>
         <div class="col-12"><label class="form-label">Text</label><?= view('admin/partials/rte', ['name' => 'body', 'value' => $v('body'), 'label' => 'Section text']) ?></div>
         <div class="col-md-6"><?= view('admin/partials/image_field', ['name' => 'image', 'value' => $v('image'), 'label' => 'Image']) ?></div>
         <div class="col-md-6"><label class="form-label" for="image_alt">Image description (alt text)</label><input class="form-control" id="image_alt" name="image_alt" value="<?= esc((string) $v('image_alt'), 'attr') ?>" maxlength="255"><div class="form-text">Describes the image for screen readers and search engines.</div></div>

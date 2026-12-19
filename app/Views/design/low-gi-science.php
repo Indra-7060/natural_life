@@ -1,11 +1,11 @@
 
+    <?php $hero = $s['gi-hero'] ?? null; ?>
     <section class="page-hero" data-hero>
       <div class="container">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Low GI Science</li></ol></nav>
-        <p class="eyebrow" data-reveal>Low GI Science</p>
-        <h1 data-split style="margin-top:1rem">Science behind <em>better everyday food.</em></h1>
-        <p class="lead" data-reveal>What the glycemic index measures, why families pay attention to it, and how Sugarlif applies it to the staples in an Indian kitchen.</p>
-
+        <?php if ($hero && $hero['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($hero['eyebrow']) ?></p><?php endif ?>
+        <h1 data-split style="margin-top:1rem"><?= accent(($hero['heading'] ?? '') ?: ($page['title'] ?? 'Low GI Science')) ?></h1>
+        <?= $hero ? lead_body($hero['body']) : '' ?>
       </div>
     </section>
     <section class="section" id="what-is-gi" aria-labelledby="gi-title">
@@ -91,6 +91,7 @@
       </div>
     </section>
     <?php endif ?>
+    <?php $inv = $s['gi-innovation'] ?? null; if ($inv): ?>
     <section class="section bg-cream" aria-labelledby="innovation-title">
       <div class="container split">
         <div class="intro__media">
@@ -98,29 +99,32 @@
           <div class="media media--square" data-img-reveal style="background:var(--paper)"><img src="/uploads/media/original/products/sugar.png" alt="Sugarlif Low GI Sugar pack" width="600" height="600" loading="lazy" style="object-fit:contain;padding:1rem"></div>
         </div>
         <div class="stack">
-          <p class="eyebrow" data-reveal>04 · Sugarlif's innovation</p>
-          <h2 id="innovation-title" data-split>Real cane sugar, <em>reconsidered.</em></h2>
-          <p class="lead" data-reveal>Sugarlif Low GI Sugar begins as cane sugar. It is treated with water-based extracts of herbs and spices found in most Indian kitchens.</p>
-          <ul class="ingredient-list" data-reveal><li>Fenugreek</li><li>Turmeric</li><li>Black pepper</li><li>Ginger</li><li>Cinnamon</li><li>Gooseberry</li><li>Pomegranate</li></ul>
-          <p data-reveal>According to Sugarlif, the process can be applied to raw, refined, granular, powdered and liquid cane sugar, with no change in flavour and no bitter aftertaste. The same thinking now extends to jaggery and whole wheat atta.</p>
-          <p data-reveal><a class="link-arrow" href="/product/sugarlif-low-gi-diet-sugar">See Low GI Sugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          <?php if ($inv['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($inv['eyebrow']) ?></p><?php endif ?>
+          <h2 id="innovation-title" data-split><?= accent($inv['heading']) ?></h2>
+          <?php $invParas = preg_split('#(?<=</p>)#', rich($inv['body']), 2); ?>
+          <?= lead_body($invParas[0] ?? '') ?>
+          <?php if ($ing = array_filter(array_column(section_items($inv), 'name'))): ?><ul class="ingredient-list" data-reveal><?php foreach ($ing as $x): ?><li><?= esc($x) ?></li><?php endforeach ?></ul><?php endif ?>
+          <?php if (trim($invParas[1] ?? '') !== ''): ?><div class="ds-body ds-body--plain" data-reveal><?= $invParas[1] ?></div><?php endif ?>
+          <?php if ($inv['cta_label']): ?><p data-reveal><a class="link-arrow" href="<?= esc((string) $inv['cta_url'], 'attr') ?>"><?= esc($inv['cta_label']) ?> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p><?php endif ?>
         </div>
       </div>
     </section>
+    <?php endif ?>
 
+    <?php $res = $s['gi-research'] ?? null; $note = $s['gi-note'] ?? null; if ($res || $note): ?>
     <section class="section bg-paper" aria-labelledby="journey-title">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow" data-reveal>05 · Research and validation</p><h2 id="journey-title" data-split>What Sugarlif reports</h2></div><p class="lead" data-reveal>These statements come from Sugarlif's own published information. Certificates and detailed reports are available from the company on request.</p></div>
-        <ol class="science-steps" data-stagger style="margin-top:0">
-          <li class="science-step"><h3>Research</h3><p>Developed from Dr. C. K. Nandagopalan's research into low GI formulation across carbohydrate foods.</p></li>
-          <li class="science-step"><h3>Evaluation</h3><p>Evaluated by GI Labs (Canada), the Whistler Center for Carbohydrate Research (USA), and institutions in Australia and India.</p></li>
-          <li class="science-step"><h3>GI value</h3><p>Sugarlif states that its Low GI Sugar has a glycemic index below 50, tested by GI Labs, Canada.</p></li>
-          <li class="science-step"><h3>Manufacturing</h3><p>Made at a dedicated facility in Maharashtra that Sugarlif states is certified to the BRC Global Standard for Food Safety.</p></li>
-        </ol>
-        <div style="margin-top:3rem" data-reveal><div class="callout" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><p><strong>Sugarlif products are foods, not medicines.</strong> They are not intended to diagnose, treat, cure or prevent any disease. If you are managing diabetes or another health condition, talk to your doctor before changing your diet.</p></div></div>
-        <div class="btn-row" style="margin-top:2.5rem" data-reveal><a class="btn" href="/contact-us">Request certificates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="/faq">Read the FAQ</a></div>
+        <?php if ($res): ?>
+        <div class="section-head"><div><?php if ($res['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($res['eyebrow']) ?></p><?php endif ?><h2 id="journey-title" data-split><?= accent($res['heading']) ?></h2></div><?php if ($res['body']): ?><div class="lead" data-reveal><?= rich($res['body']) ?></div><?php endif ?></div>
+        <?php if ($steps = section_items($res)): ?><ol class="science-steps" data-stagger style="margin-top:0"><?php foreach ($steps as $st): ?><li class="science-step"><h3><?= esc($st['title'] ?? '') ?></h3><p><?= esc($st['text'] ?? '') ?></p></li><?php endforeach ?></ol><?php endif ?>
+        <?php endif ?>
+        <?php if ($note): ?>
+        <?php if ($note['body']): ?><div style="margin-top:3rem" data-reveal><div class="callout" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><div><?= rich($note['body']) ?></div></div></div><?php endif ?>
+        <?php if ($btns = section_items($note)): ?><div class="btn-row" style="margin-top:2.5rem" data-reveal><?php foreach ($btns as $k => $b): if (empty($b['label'])) { continue; } ?><a class="btn<?= $k ? ' btn--ghost' : '' ?>" href="<?= esc($b['url'] ?? '/', 'attr') ?>"><?= esc($b['label']) ?><?= $k ? '' : ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' ?></a><?php endforeach ?></div><?php endif ?>
+        <?php endif ?>
       </div>
     </section>
+    <?php endif ?>
     <section class="section section--tight" aria-labelledby="newsletter-title">
       <div class="container">
         <div class="newsletter" data-reveal>

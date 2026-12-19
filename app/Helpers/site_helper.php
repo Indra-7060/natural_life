@@ -118,6 +118,36 @@ if (! function_exists('section_items')) {
     }
 }
 
+if (! function_exists('ensure_design_sections')) {
+    /**
+     * Creates any missing text blocks listed in Config\DesignContent for this page, so the
+     * designed pages' wording is editable in Admin → Pages. Existing rows are never changed.
+     */
+    function ensure_design_sections(array $page): void
+    {
+        $defaults = \Config\DesignContent::SECTIONS[$page['slug']] ?? [];
+        if (! $defaults) {
+            return;
+        }
+        $model    = model('PageSectionModel');
+        $existing = array_column($model->select('section_key, sort_order')->where('page_id', $page['id'])->findAll(), 'sort_order', 'section_key');
+        $sort     = $existing ? max($existing) : 0;
+        foreach ($defaults as $key => $d) {
+            if (isset($existing[$key])) {
+                continue;
+            }
+            $model->insert([
+                'page_id' => $page['id'], 'section_key' => $key, 'admin_label' => $d['admin_label'],
+                'eyebrow' => $d['eyebrow'] ?? null, 'heading' => $d['heading'] ?? null, 'body' => $d['body'] ?? null,
+                'image' => $d['image'] ?? null, 'image_alt' => $d['image_alt'] ?? null,
+                'cta_label' => $d['cta_label'] ?? null, 'cta_url' => $d['cta_url'] ?? null,
+                'items' => isset($d['items']) ? json_encode($d['items'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
+                'is_active' => 1, 'sort_order' => ++$sort,
+            ]);
+        }
+    }
+}
+
 if (! function_exists('page_content')) {
     /**
      * A published CMS page and its active sections keyed by section_key, for design views
@@ -130,12 +160,34 @@ if (! function_exists('page_content')) {
         $page = model('PageModel')->where(['slug' => $slug, 'is_published' => 1])->first();
         $s    = [];
         if ($page) {
+            ensure_design_sections($page);
             foreach (model('PageSectionModel')->where(['page_id' => $page['id'], 'is_active' => 1])->orderBy('sort_order')->findAll() as $row) {
                 $s[$row['section_key']] = $row;
             }
         }
 
         return [$page, $s];
+    }
+}
+
+if (! function_exists('accent')) {
+    /** Escapes a heading and shows words wrapped in *asterisks* in the design's accent (<em>) style. */
+    function accent(?string $text): string
+    {
+        return preg_replace('/\*([^*]+)\*/', '<em>$1</em>', esc((string) $text));
+    }
+}
+
+if (! function_exists('lead_body')) {
+    /** Rich text where the first paragraph is styled as the design's lead paragraph. */
+    function lead_body(?string $html, string $attrs = 'data-reveal'): string
+    {
+        $html = rich($html);
+        if ($html === '') {
+            return '';
+        }
+
+        return '<div class="ds-body" ' . $attrs . '>' . $html . '</div>';
     }
 }
 

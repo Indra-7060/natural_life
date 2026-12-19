@@ -1,24 +1,25 @@
 
+    <?php $hero = $s['contact-hero'] ?? null; ?>
     <section class="page-hero" data-hero>
       <div class="container">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol></nav>
-        <p class="eyebrow" data-reveal>Contact us</p>
-        <h1 data-split style="margin-top:1rem">We would love to <em>hear from you.</em></h1>
-        <p class="lead" data-reveal>Questions about a product, an order, or where to find Sugarlif near you? Send us a note or call.</p>
-
+        <?php if ($hero && $hero['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($hero['eyebrow']) ?></p><?php endif ?>
+        <h1 data-split style="margin-top:1rem"><?= accent(($hero['heading'] ?? '') ?: ($page['title'] ?? 'Contact')) ?></h1>
+        <?= $hero ? lead_body($hero['body']) : '' ?>
       </div>
     </section>
     <section class="section section--tight">
       <div class="container split" style="align-items:start">
         <div>
-          <h2 style="font-size:var(--step-2);margin-bottom:1.5rem">Send a message</h2>
+          <?php $form = $s['contact-form'] ?? null; $topics = array_filter(array_column(section_items($form), 'topic')) ?: ['A product question', 'An order', 'Something else']; ?>
+          <h2 style="font-size:var(--step-2);margin-bottom:1.5rem"><?= esc(($form['heading'] ?? '') ?: 'Send a message') ?></h2>
           <form id="enquiry" action="/contact-us" method="post" data-success="Thank you. We have your message and will reply soon.">
             <?= csrf_field() ?><input type="hidden" name="last_name" value=""><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
             <div class="form-grid">
               <div class="field"><label for="c-name">Full name</label><input id="c-name" name="first_name" minlength="2" maxlength="80" type="text" required autocomplete="name"></div>
               <div class="field"><label for="c-phone">Phone (optional)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
               <div class="field field--full"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
-              <div class="field field--full"><label for="c-topic">What is this about?</label><select id="c-topic" name="subject" class="select" style="border-radius:14px"><option>A product question</option><option>An order</option><option>Certificates and reports</option><option>Wholesale or retail supply</option><option>Something else</option></select></div>
+              <div class="field field--full"><label for="c-topic">What is this about?</label><select id="c-topic" name="subject" class="select" style="border-radius:14px"><?php foreach ($topics as $t): ?><option><?= esc($t) ?></option><?php endforeach ?></select></div>
               <div class="field field--full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" minlength="10" maxlength="3000" required></textarea></div>
               <div class="field field--full"><button class="btn" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>

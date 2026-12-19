@@ -55,18 +55,19 @@ $words    = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Ni
     </section>
     <?php endif ?>
 
+    <?php $belief = $story['ourstory-belief'] ?? null; if ($belief): ?>
     <section class="section" aria-labelledby="belief-title">
       <div class="container split split--wide-left">
         <div class="stack">
-          <p class="eyebrow" data-reveal>What we believe</p>
-          <h2 id="belief-title" data-split>Make the food people already eat <em>a little better.</em></h2>
-          <p class="lead" data-reveal>Nobody should have to choose between the taste they grew up with and the choices they want to make for their family.</p>
-          <p data-reveal>So we do not ask anyone to cook differently. We work on the staples themselves and leave the recipes, and the memories attached to them, exactly as they are.</p>
-          <div class="btn-row" data-reveal><a class="btn" href="/shop">Explore the range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="/about-naturalife">About the company</a></div>
+          <?php if ($belief['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($belief['eyebrow']) ?></p><?php endif ?>
+          <h2 id="belief-title" data-split><?= accent($belief['heading']) ?></h2>
+          <?= lead_body($belief['body']) ?>
+          <?php if ($btns = section_items($belief)): ?><div class="btn-row" data-reveal><?php foreach ($btns as $k => $b): if (empty($b['label'])) { continue; } ?><a class="btn<?= $k ? ' btn--ghost' : '' ?>" href="<?= esc($b['url'] ?? '/', 'attr') ?>"><?= esc($b['label']) ?><?= $k ? '' : ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' ?></a><?php endforeach ?></div><?php endif ?>
         </div>
-        <div class="media media--landscape" data-img-reveal><img src="/assets/design/images/food/indian-meal-platter-1400.webp" srcset="/assets/design/images/food/indian-meal-platter-700.webp 700w, /assets/design/images/food/indian-meal-platter-1400.webp 1400w, /assets/design/images/food/indian-meal-platter-2000.webp 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Indian meal served on a platter" width="1200" height="900" loading="lazy" decoding="async"></div>
+        <?php if ($belief['image']): ?><div class="media media--landscape" data-img-reveal><img src="<?= esc(media_url($belief['image'], 'lg'), 'attr') ?>" alt="<?= esc((string) $belief['image_alt'], 'attr') ?>" loading="lazy"></div><?php else: ?><div class="media media--landscape" data-img-reveal><img src="/assets/design/images/food/indian-meal-platter-1400.webp" srcset="/assets/design/images/food/indian-meal-platter-700.webp 700w, /assets/design/images/food/indian-meal-platter-1400.webp 1400w, /assets/design/images/food/indian-meal-platter-2000.webp 2000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Indian meal served on a platter" width="1200" height="900" loading="lazy" decoding="async"></div><?php endif ?>
       </div>
     </section>
+    <?php endif ?>
     <section class="section section--tight" aria-labelledby="newsletter-title">
       <div class="container">
         <div class="newsletter" data-reveal>

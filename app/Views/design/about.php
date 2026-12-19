@@ -1,48 +1,57 @@
-
+<?php
+// Every text block here is edited in Admin → Pages → "Our Profile" (sections starting "About page —").
+$hero = $s['profile-hero'] ?? null; $who = $s['profile-who'] ?? null; $values = $s['profile-values'] ?? null;
+$teamHead = $s['profile-team'] ?? null; $certHead = $s['profile-certs'] ?? null; $cta = $s['profile-cta'] ?? null;
+$icons = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 20h8M9 4c0 1.5 1.5 1.5 1.5 3M13.5 4c0 1.5 1.5 1.5 1.5 3"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="7" r="2.5"/><circle cx="16.5" cy="8" r="2"/><path d="M3 20c0-3.5 2.2-6 5-6s5 2.5 5 6M13.5 20c0-2.8 1.3-5 3.5-5s4 2.2 4 5"/></svg>'];
+$arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+?>
     <section class="page-hero" data-hero>
       <div class="container">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">About Us</li></ol></nav>
-        <p class="eyebrow" data-reveal>About Sugarlif</p>
-        <h1 data-split style="margin-top:1rem">A food company for the <em>family table.</em></h1>
-        <p class="lead" data-reveal>Natural Life Speciality Pvt. Ltd. makes and sells Low GI food products under the Sugarlif brand, from Pune, Maharashtra.</p>
-
+        <?php if ($hero): ?>
+        <?php if ($hero['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($hero['eyebrow']) ?></p><?php endif ?>
+        <h1 data-split style="margin-top:1rem"><?= accent($hero['heading'] ?: ($page['title'] ?? 'About us')) ?></h1>
+        <?= lead_body($hero['body']) ?>
+        <?php else: ?><h1 data-split style="margin-top:1rem"><?= esc($page['title'] ?? 'About us') ?></h1><?php endif ?>
       </div>
     </section>
+    <?php if ($who): ?>
     <section class="section" aria-labelledby="who-title">
       <div class="container split">
         <div class="stack">
-          <p class="eyebrow" data-reveal>Who we are</p>
-          <h2 id="who-title" data-split>More than food. <em>A better way of living.</em></h2>
-          <p class="lead" data-reveal>We describe ourselves as pioneers of Low GI food in India. In practice, that means working on the foods families buy every week.</p>
-          <p data-reveal>Our range covers Low GI sugar, jaggery and whole wheat atta, along with forest honey and traditional sweets. Each one is meant to slot into the kitchen you already have.</p>
+          <?php if ($who['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($who['eyebrow']) ?></p><?php endif ?>
+          <h2 id="who-title" data-split><?= accent($who['heading']) ?></h2>
+          <?= lead_body($who['body']) ?>
+          <?php if ($stats = section_items($who)): ?>
           <div class="stat-row" style="margin-top:2.5rem" data-stagger>
-            <div class="stat"><strong>2015</strong><span>The year the Sugarlif brand began</span></div>
-            <div class="stat"><strong><?= count($catalogue ?? []) ?: 7 ?></strong><span>Products in the current range</span></div>
-            <div class="stat"><strong>1:1</strong><span>Swap for regular sugar in any recipe</span></div>
+            <?php foreach ($stats as $st): ?><div class="stat"><strong><?= esc($st['value'] ?? '') ?></strong><span><?= esc($st['label'] ?? '') ?></span></div><?php endforeach ?>
           </div>
+          <?php endif ?>
         </div>
-        <div class="media media--landscape" data-img-reveal style="background:var(--cream)"><img src="/uploads/media/original/pages/about-story.png" alt="Sugarlif brand image from the About page" width="659" height="629" loading="lazy" style="object-fit:contain"></div>
+        <?php if ($who['image']): ?><div class="media media--landscape" data-img-reveal style="background:var(--cream)"><img src="<?= esc(media_url($who['image'], 'lg'), 'attr') ?>" alt="<?= esc((string) $who['image_alt'], 'attr') ?>" width="659" height="629" loading="lazy" style="object-fit:contain"></div><?php endif ?>
       </div>
     </section>
+    <?php endif ?>
 
+    <?php if ($values && section_items($values)): ?>
     <section class="section bg-cream" aria-labelledby="how-title">
       <div class="container">
-        <div class="section-head section-head--center"><div><p class="eyebrow" data-reveal>How we work</p><h2 id="how-title" data-split>Four things we hold to</h2></div></div>
+        <div class="section-head section-head--center"><div><?php if ($values['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($values['eyebrow']) ?></p><?php endif ?><h2 id="how-title" data-split><?= accent($values['heading']) ?></h2></div></div>
         <div class="reasons" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))" data-stagger>
-          <div class="reason"><div class="reason__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></div><h3>Research first</h3><p>Our technology comes from long-term research and has been evaluated by laboratories in Canada, the USA, Australia and India, as reported by Sugarlif.</p></div>
-          <div class="reason"><div class="reason__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 20h8M9 4c0 1.5 1.5 1.5 1.5 3M13.5 4c0 1.5 1.5 1.5 1.5 3"/></svg></div><h3>Taste intact</h3><p>If it does not taste like the food you know, it has not earned a place in your kitchen.</p></div>
-          <div class="reason"><div class="reason__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Careful manufacturing</h3><p>Made at a dedicated facility in Maharashtra that Sugarlif states is certified to the BRC Global Standard for Food Safety.</p></div>
-          <div class="reason"><div class="reason__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="7" r="2.5"/><circle cx="16.5" cy="8" r="2"/><path d="M3 20c0-3.5 2.2-6 5-6s5 2.5 5 6M13.5 20c0-2.8 1.3-5 3.5-5s4 2.2 4 5"/></svg></div><h3>Honest about limits</h3><p>Our products are foods, not medicines. We say so plainly.</p></div>
+          <?php foreach (section_items($values) as $i => $v): ?><div class="reason"><div class="reason__icon"><?= $icons[$i % count($icons)] ?></div><h3><?= esc($v['title'] ?? '') ?></h3><p><?= esc($v['text'] ?? '') ?></p></div><?php endforeach ?>
         </div>
       </div>
     </section>
+    <?php endif ?>
 
+    <?php if (! empty($members) && $teamHead): ?>
     <section class="section" aria-labelledby="team-title">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow" data-reveal>Leadership</p><h2 id="team-title" data-split>The people behind Sugarlif</h2></div></div>
+        <div class="section-head"><div><?php if ($teamHead['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($teamHead['eyebrow']) ?></p><?php endif ?><h2 id="team-title" data-split><?= accent($teamHead['heading']) ?></h2></div></div>
         <ul class="team-grid" data-stagger><?php foreach ($members ?? [] as $m): ?><li class="team-card"><div class="media"><img src="<?= esc(media_url($m['image'], 'md'), 'attr') ?>" alt="<?= esc($m['name'], 'attr') ?>" width="400" height="500" loading="lazy"></div><strong><?= esc($m['name']) ?></strong><?php if (! empty($m['designation'])): ?><span><?= esc($m['designation']) ?></span><?php endif ?></li><?php endforeach ?></ul>
       </div>
     </section>
+    <?php endif ?>
 
     <?php $usps = $s['usps'] ?? null; if ($usps && section_items($usps)): ?>
     <section class="section bg-forest on-dark" aria-labelledby="usps-title">
@@ -52,18 +61,20 @@
       </div>
     </section>
     <?php endif ?>
-    <?php if (! empty($certs)): ?>
+    <?php if (! empty($certs) && $certHead): ?>
     <section class="section section--tight" aria-labelledby="certs-title">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow" data-reveal>Independent validation</p><h2 id="certs-title" data-split>Certified and <em>tested.</em></h2></div><a class="link-arrow" href="/certification" data-reveal>About our certifications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="section-head"><div><?php if ($certHead['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($certHead['eyebrow']) ?></p><?php endif ?><h2 id="certs-title" data-split><?= accent($certHead['heading']) ?></h2></div><?php if ($certHead['cta_label']): ?><a class="link-arrow" href="<?= esc($certHead['cta_url'] ?: '/certification', 'attr') ?>" data-reveal><?= esc($certHead['cta_label']) ?> <?= $arrow ?></a><?php endif ?></div>
         <div class="stat-row" data-stagger><?php foreach ($certs as $c): ?><div class="stat"><strong style="font-size:var(--step-1)"><?= esc($c['name']) ?></strong><span><?= esc($c['issuer_location'] ?? '') ?></span></div><?php endforeach ?></div>
       </div>
     </section>
     <?php endif ?>
 
+    <?php if ($cta): ?>
     <section class="section section--tight">
-      <div class="container"><div class="cta-band on-dark" data-reveal><div class="stack"><h2 style="font-size:var(--step-3)">Read the story behind the science.</h2><p class="lead">How one question led to years of research.</p></div><a class="btn btn--light" href="/our-story">Our story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="container"><div class="cta-band on-dark" data-reveal><div class="stack"><h2 style="font-size:var(--step-3)"><?= accent($cta['heading']) ?></h2><?= lead_body($cta['body'], '') ?></div><?php if ($cta['cta_label']): ?><a class="btn btn--light" href="<?= esc($cta['cta_url'] ?: '/our-story', 'attr') ?>"><?= esc($cta['cta_label']) ?> <?= $arrow ?></a><?php endif ?></div></div>
     </section>
+    <?php endif ?>
     <section class="section section--tight" aria-labelledby="newsletter-title">
       <div class="container">
         <div class="newsletter" data-reveal>

@@ -57,6 +57,9 @@ class Pages extends AdminController
 
     public function edit(int $id): string
     {
+        if ($row = model('PageModel')->find($id)) {
+            ensure_design_sections($row);
+        }
         $page   = $this->find($id);
         $isHome = $page['slug'] === 'home';
 

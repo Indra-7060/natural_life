@@ -32,6 +32,7 @@ class Page extends BaseController
             throw PageNotFoundException::forPageNotFound();
         }
 
+        ensure_design_sections($page);
         $sections = [];
         foreach (model('PageSectionModel')->where(['page_id' => $page['id'], 'is_active' => 1])->orderBy('sort_order')->findAll() as $s) {
             $sections[$s['section_key']] = $s;

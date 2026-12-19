@@ -1,11 +1,11 @@
 
+    <?php $hero = $s['faq-hero'] ?? null; ?>
     <section class="page-hero" data-hero>
       <div class="container">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">FAQ</li></ol></nav>
-        <p class="eyebrow" data-reveal>Frequently asked questions</p>
-        <h1 data-split style="margin-top:1rem">Questions, <em>answered plainly.</em></h1>
-        <p class="lead" data-reveal>Short, honest answers about Low GI food, our products and ordering.</p>
-
+        <?php if ($hero && $hero['eyebrow']): ?><p class="eyebrow" data-reveal><?= esc($hero['eyebrow']) ?></p><?php endif ?>
+        <h1 data-split style="margin-top:1rem"><?= accent(($hero['heading'] ?? '') ?: ($page['title'] ?? 'FAQ')) ?></h1>
+        <?= $hero ? lead_body($hero['body']) : '' ?>
       </div>
     </section>
     <section class="section section--tight">
@@ -26,16 +26,21 @@
       }
       $orders[] = ['How do I get in touch about an order?', '<p>Use the <a href="/contact-us">contact form</a>' . ($phone ? ', call <a href="tel:' . esc(preg_replace('/[^0-9+]/', '', $phone), 'attr') . '">' . esc($phone) . '</a>' : '') . ($email ? ' or email <a href="mailto:' . esc($email, 'attr') . '">' . esc($email) . '</a>' : '') . '. Please include your order number.</p>'];
       $n = 0;
+      $groups = array_column(section_items($s['faq-groups'] ?? null), 'title');
+      $gQ = ($groups[0] ?? '') ?: 'Sugarlif & Low GI';
+      $gO = ($groups[1] ?? '') ?: 'Orders & delivery';
       ?>
       <div class="container faq-layout">
-        <nav class="faq-nav" aria-label="FAQ sections"><?php if (! empty($faqs)): ?><a href="#questions">Sugarlif &amp; Low GI</a><?php endif ?><a href="#orders">Orders &amp; delivery</a></nav>
+        <nav class="faq-nav" aria-label="FAQ sections"><?php if (! empty($faqs)): ?><a href="#questions"><?= esc($gQ) ?></a><?php endif ?><a href="#orders"><?= esc($gO) ?></a></nav>
         <div>
           <?php if (! empty($faqs)): ?>
-          <section class="faq-group" id="questions" aria-labelledby="questions-title"><h2 id="questions-title">Sugarlif &amp; Low GI</h2><div class="accordion"><?php foreach ($faqs as $f): ?><?= $faqItem(++$n, $f['question'], rich($f['answer'])) ?><?php endforeach ?></div></section>
+          <section class="faq-group" id="questions" aria-labelledby="questions-title"><h2 id="questions-title"><?= esc($gQ) ?></h2><div class="accordion"><?php foreach ($faqs as $f): ?><?= $faqItem(++$n, $f['question'], rich($f['answer'])) ?><?php endforeach ?></div></section>
           <?php endif ?>
-          <section class="faq-group" id="orders" aria-labelledby="orders-title"><h2 id="orders-title">Orders &amp; delivery</h2><div class="accordion"><?php foreach ($orders as [$q, $a]): ?><?= $faqItem(++$n, $q, $a) ?><?php endforeach ?></div></section>
-          <div style="margin-top:3rem"><div class="callout" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><p><strong>Sugarlif products are foods, not medicines.</strong> They are not intended to diagnose, treat, cure or prevent any disease. If you are managing diabetes or another health condition, talk to your doctor before changing your diet.</p></div></div>
-          <p style="margin-top:2rem" class="muted">Still have a question? <a class="link-arrow" href="/contact-us" style="margin-left:.5rem">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          <section class="faq-group" id="orders" aria-labelledby="orders-title"><h2 id="orders-title"><?= esc($gO) ?></h2><div class="accordion"><?php foreach ($orders as [$q, $a]): ?><?= $faqItem(++$n, $q, $a) ?><?php endforeach ?></div></section>
+          <?php $note = $s['faq-note'] ?? null; if ($note): ?>
+          <?php if ($note['body']): ?><div style="margin-top:3rem"><div class="callout" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><div><?= rich($note['body']) ?></div></div></div><?php endif ?>
+          <?php if ($note['cta_label']): ?><p style="margin-top:2rem" class="muted"><?= esc((string) $note['heading']) ?> <a class="link-arrow" href="<?= esc($note['cta_url'] ?: '/contact-us', 'attr') ?>" style="margin-left:.5rem"><?= esc($note['cta_label']) ?> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p><?php endif ?>
+          <?php endif ?>
         </div>
       </div>
     </section>
